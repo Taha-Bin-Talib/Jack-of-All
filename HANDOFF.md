@@ -39,7 +39,7 @@ Protocol — client→server: `create, join, rejoin, setGame, settings, kick, st
 Turn timers 60 s; disconnected players are auto-played after BOT_MS (3 s).
 
 ## Game rules as implemented
-- **Thulla**: full Bhabhi Thulla rules (request cards only with <5 cards and consent, duel, first-round rules, 1-minute timer).
+- **Thulla**: full Bhabhi Thulla rules (request cards only with <5 cards and consent, duel, first-round rules, 30-second timer).
 - **Bluff**: one player opens: names a rank and plays 1–4 cards face-down ("2 Aces"). Next players in turn may Call BLUFF, Add 1–2 cards, or Pass. All pass → pile thrown away and the last adder opens next. A player who empties their hand uncalled is out. Game ends when ≤1 player still holds cards (that player loses). `add` is refused if nobody else holds cards.
 - **Jack Thief**: one random Jack removed, all 51 cards dealt. SORT stage: each player throws their own pairs (tap two same-rank cards), face-up so everyone sees the thrown pile; Done is disabled while a pair remains; 90 s auto-sort. Then turns: draw one hidden card from the next player. **Newest change:** the drawn card goes into the drawer's hand (only they see it: "You picked K♠"), stage `resolve`; the drawer throws the new pair themselves and taps Done (60 s timer; on timeout/disconnect pairs are auto-thrown). The victim then plays next. Whoever is left with the unpaired Jack is the thief.
 

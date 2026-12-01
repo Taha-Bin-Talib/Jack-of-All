@@ -3,7 +3,7 @@
 //  * 3–8 players, 52 cards dealt out, aces high, clockwise. Holder of A♠ opens.
 //  * Follow suit; no suit = Thulla: highest card of the led suit picks up the whole trick and leads.
 //  * First round can never be a Thulla; no spade -> any card lower than 10 (or pass if none).
-//  * 1-minute move timer: the server plays your highest legal card.
+//  * 30-second move timer: the server plays your highest legal card.
 //  * Hand request: on your turn BEFORE you play, next player only (not yet played, fewer than 5 cards,
 //    not first trick, not in the final duel, once per turn) and the asked player must agree.
 //  * Final duel (two players left): a last card that loses ends it for that player (safe); a last card that
@@ -18,7 +18,7 @@ const cfg = {
   SETTLE_MS: num(process.env.SETTLE_MS, 1800),
   THULLA_MS: num(process.env.SETTLE_MS, 2600),
   CONSENT_MS: num(process.env.CONSENT_MS, 15000),
-  TURN_MS: num(process.env.TURN_MS, 60000),
+  TURN_MS: num(process.env.TURN_MS, 30000),
   BOT_MS: Math.max(1, num(process.env.BOT_MS, 4000)),
   FORFEIT_MS: num(process.env.SETTLE_MS, 3400),   // the throw-in-your-cards finish of a lost final duel
   REQUEST_MAX_CARDS: 5,
@@ -83,7 +83,7 @@ function setTurn(room, pid) {
   g.consent = null; g.pick = null; g.settle = null;
   const p = byId(room, pid);
   if (p) p.requestedThisTurn = false;           // one hand request per turn
-  g.turnUntil = Date.now() + cfg.TURN_MS;       // 1-minute move timer
+  g.turnUntil = Date.now() + cfg.TURN_MS;       // 30-second move timer
   scheduleBot(room);
 }
 

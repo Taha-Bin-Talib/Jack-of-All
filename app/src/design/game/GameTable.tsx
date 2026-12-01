@@ -67,7 +67,7 @@ function useCountdown(ms: number | null | undefined) {
 
 /* PlayerStatus — one seat: a small fan of hidden cards behind the avatar, name, cards left, and a countdown on their turn.
    Only counts are shown — never the cards themselves. */
-export function PlayerStatus({ geo, i, name, count, active, off, out, me, badge, timerMs, total = 60000 }: {
+export function PlayerStatus({ geo, i, name, count, active, off, out, me, badge, timerMs, total = 30000 }: {
   geo: Geo; i: number; name: string; count?: number; active?: boolean; off?: boolean; out?: boolean; me?: boolean;
   badge?: string; timerMs?: number | null; total?: number;
 }) {

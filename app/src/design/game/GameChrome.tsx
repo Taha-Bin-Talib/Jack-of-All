@@ -73,8 +73,8 @@ export function GamePanel({ title, children, accent = colors.gold }: { title?: s
   );
 }
 
-/* ── TurnTimer: thin bar for the 1-minute move clock ── */
-export function TurnTimer({ ms, total = 60000 }: { ms: number; total?: number }) {
+/* ── TurnTimer: thin bar for the 30-second move clock ── */
+export function TurnTimer({ ms, total = 30000 }: { ms: number; total?: number }) {
   const [left, setLeft] = React.useState(ms);
   React.useEffect(() => { setLeft(ms); const t0 = Date.now(); const i = setInterval(() => setLeft(Math.max(0, ms - (Date.now() - t0))), 250); return () => clearInterval(i); }, [ms]);
   const pct = Math.max(0, Math.min(1, left / total));
