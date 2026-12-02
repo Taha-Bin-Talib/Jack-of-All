@@ -6,30 +6,31 @@ import { onReact, send, useNet } from './net';
 const REACTS = ['😂', '😢', '😉', '😡', '😮', '👏', '🔥', '👍'];
 
 type Float = { key: number; e: string; name: string; x: number };
+type Entry = { key: number; pid: string; name: string; e: string };
 
 /* floating chat button (bottom right), chat panel with quick reactions, and emojis floating up the screen */
 export default function Chat() {
   const net = useNet();
   const { width } = useWindowDimensions();
   const [open, setOpen] = React.useState(false);
-  const [text, setText] = React.useState('');
+  const [log, setLog] = React.useState<Entry[]>([]);
   const [seen, setSeen] = React.useState(0);
   const [floats, setFloats] = React.useState<Float[]>([]);
   const seq = React.useRef(0);
   const scroller = React.useRef<any>(null);
   const me = net.room?.you.id;
-  const unread = open ? 0 : Math.max(0, net.chat.length - seen);
+  const unread = open ? 0 : Math.max(0, log.length - seen);
 
   React.useEffect(() => {
     return onReact(m => {
       const key = ++seq.current;
+      setLog(l => [...l, { key, pid: m.pid, name: m.name, e: m.e }].slice(-60));
       setFloats(l => [...l, { key, e: m.e, name: m.name, x: 20 + Math.random() * Math.max(40, width - 120) }]);
       setTimeout(() => setFloats(l => l.filter(f => f.key !== key)), 2700);
     });
   }, [width]);
-  React.useEffect(() => { if (open) { setSeen(net.chat.length); setTimeout(() => scroller.current?.scrollToEnd({ animated: true }), 50); } }, [open, net.chat.length]);
+  React.useEffect(() => { if (open) { setSeen(log.length); setTimeout(() => scroller.current?.scrollToEnd({ animated: true }), 50); } }, [open, log.length]);
 
-  const submit = () => { const t = text.trim(); if (t) send({ t: 'chat', text: t }); setText(''); };
   return (
     <>
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>{floats.map(({ key, ...f }) => <FloatEmoji key={key} {...f} />)}</View>
@@ -40,14 +41,14 @@ export default function Chat() {
               {REACTS.map(e => <Pressable key={e} style={({ pressed }) => [st.rbtn, pressed && { backgroundColor: colors.line }]} hitSlop={2} accessibilityRole="button" accessibilityLabel={`React ${e}`} onPress={() => send({ t: 'react', e })}><Text style={{ fontSize: 22 }}>{e}</Text></Pressable>)}
             </View>
             <ScrollView ref={scroller} style={st.log} contentContainerStyle={{ padding: 8 }}>
-              {net.chat.length === 0 && <AppText variant="bodySm" tone="muted" style={st.empty}>No messages yet — say hello.</AppText>}
-              {net.chat.map((m, i) => (
-                <Text key={i} style={st.msg}><Text style={[st.who, m.id === me && { color: colors.text }]}>{m.id === me ? 'You' : m.name}  </Text>{m.text}</Text>
+              {log.length === 0 && <AppText variant="bodySm" tone="muted" style={st.empty}>No reactions yet — tap an emoji.</AppText>}
+              {log.map(m => (
+                <Text key={m.key} style={st.msg}><Text style={[st.who, m.pid === me && { color: colors.text }]}>{m.pid === me ? 'You' : m.name}  </Text><Text style={{ fontSize: 20 }}>{m.e}</Text></Text>
               ))}
             </ScrollView>
             <View style={st.form}>
-              <TextField value={text} onChangeText={setText} onSubmitEditing={submit} maxLength={120} placeholder="Say something…" style={st.input} returnKeyType="send" accessibilityLabel="Chat message" />
-              <Raised tone={text.trim() ? TONES.gold : TONES.off} height={40} edge={4} disabled={!text.trim()} onPress={submit} accessibilityLabel="Send message" style={{ width: 76 }}><Text style={[st.sendT, !text.trim() && { color: colors.textMuted }]}>Send</Text></Raised>
+              <TextField value="" editable={false} placeholder="Messages are coming soon" style={[st.input, { opacity: 0.55 }]} accessibilityLabel="Messages are not available yet" />
+              <Raised tone={TONES.off} height={40} edge={4} disabled accessibilityLabel="Send message (not available yet)" style={{ width: 76 }}><Text style={[st.sendT, { color: colors.textMuted }]}>Send</Text></Raised>
             </View>
           </View>
         </KeyboardAvoidingView>
