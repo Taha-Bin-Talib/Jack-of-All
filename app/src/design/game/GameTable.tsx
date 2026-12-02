@@ -125,22 +125,25 @@ export function TurnIndicator({ geo, i }: { geo: Geo; i: number }) {
   );
 }
 
+/* gentle ease-out (quint): quick off the mark, long soft landing — no hard stop */
+const SMOOTH = Easing.bezier(0.22, 1, 0.36, 1);
+
 /* A card that flies from one point to another (and stays there unless `fade`), optionally ending tilted */
 export function Fly({ from, to, w, id, back = true, delay = 0, duration = 420, fade, rot = 0, spin = 0, arc = 0, onEnd, court }: {
   from: Pt; to: Pt; w: number; id?: string; back?: boolean; delay?: number; duration?: number; fade?: boolean; rot?: number; spin?: number; arc?: number; onEnd?: () => void; court?: boolean;
 }) {
   const t = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => {
-    Animated.timing(t, { toValue: 1, duration, delay, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(({ finished }) => { if (finished && onEnd) onEnd(); });
+    Animated.timing(t, { toValue: 1, duration: duration + 60, delay, easing: SMOOTH, useNativeDriver: true }).start(({ finished }) => { if (finished && onEnd) onEnd(); });
   }, []);
   const h = w * 1.4;
   const tx = t.interpolate({ inputRange: [0, 1], outputRange: [from.x - w / 2, to.x - w / 2] });
   const ty = arc ? t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [from.y - h / 2, (from.y + to.y) / 2 - h / 2 - arc, to.y - h / 2] }) : t.interpolate({ inputRange: [0, 1], outputRange: [from.y - h / 2, to.y - h / 2] });
-  const sc = t.interpolate({ inputRange: [0, 1], outputRange: [0.65, 1] });
+  const sc = t.interpolate({ inputRange: [0, 0.7, 1], outputRange: [0.7, 1, 1] });
   const rz = t.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${rot + spin}deg`] });
-  const op = fade ? t.interpolate({ inputRange: [0, 0.08, 0.8, 1], outputRange: [0, 1, 1, 0] }) : t.interpolate({ inputRange: [0, 0.06, 1], outputRange: [0, 1, 1] });
+  const op = fade ? t.interpolate({ inputRange: [0, 0.1, 0.78, 1], outputRange: [0, 1, 1, 0] }) : t.interpolate({ inputRange: [0, 0.12, 1], outputRange: [0, 1, 1] });
   return (
-    <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: op, transform: [{ translateX: tx }, { translateY: ty }, { scale: sc }, { rotate: rz }], zIndex: 30 }}>
+    <Animated.View pointerEvents="none" renderToHardwareTextureAndroid shouldRasterizeIOS style={{ position: 'absolute', left: 0, top: 0, opacity: op, transform: [{ translateX: tx }, { translateY: ty }, { scale: sc }, { rotate: rz }], zIndex: 30 }}>
       <PlayingCard id={id} faceDown={back} width={w} court={court} />
     </Animated.View>
   );
@@ -163,38 +166,33 @@ export function SlamFly({ from, to, w, id, onLand, court }: { from: Pt; to: Pt; 
       return;
     }
     Animated.sequence([
-      Animated.timing(v, { toValue: 1, duration: 213, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(v, { toValue: 1, duration: 230, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
       Animated.timing(v, { toValue: 2, duration: 347, easing: Easing.bezier(0.7, 0, 1, 0.5), useNativeDriver: true }),
     ]).start(({ finished }) => {
       if (!finished) return;
       setLanded(true);
       onLand && onLand();
-      Animated.timing(sq, { toValue: 1, duration: 260, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
+      Animated.timing(sq, { toValue: 1, duration: 320, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
       Animated.timing(ring, { toValue: 1, duration: 480, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
     });
   }, []);
   const lift = from.y - h / 2 - 36;
-  const fly = (
-    <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, zIndex: 40,
-      opacity: v.interpolate({ inputRange: [0, 0.1, 2], outputRange: [0, 1, 1] }),
-      transform: [
-        { translateX: v.interpolate({ inputRange: [0, 1, 2], outputRange: [from.x - w / 2, from.x + (end.x - from.x) * 0.12 - w / 2, end.x - w / 2] }) },
-        { translateY: v.interpolate({ inputRange: [0, 1, 2], outputRange: [from.y - h / 2, lift, end.y - h / 2] }) },
-        { scale: v.interpolate({ inputRange: [0, 1, 2], outputRange: [0.8, 1.4, 0.9] }) },
-        { rotate: v.interpolate({ inputRange: [0, 1, 2], outputRange: ['0deg', `${spot.rot * -0.3}deg`, `${spot.rot}deg`] }) },
-      ] }}>
-      <PlayingCard id={id} faceDown={false} width={w} court={court} />
-    </Animated.View>
-  );
-  if (!landed) return fly;
+  const flightScale = v.interpolate({ inputRange: [0, 1, 2], outputRange: [0.8, 1.4, 1] });
+  const squash = reduce ? 1 : sq.interpolate({ inputRange: [0, 0.01, 0.35, 1], outputRange: [1, 1.14, 0.95, 1] });
   return (
     <>
-      {!reduce && (
+      {landed && !reduce && (
         <Animated.View pointerEvents="none" style={{ position: 'absolute', left: end.x - w * 0.6, top: end.y - w * 0.6, width: w * 1.2, height: w * 1.2, borderRadius: w * 0.6, borderWidth: 3, borderColor: colors.gold, zIndex: 39,
           opacity: ring.interpolate({ inputRange: [0, 1], outputRange: [0.9, 0] }), transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [0.6, 3] }) }] }} />
       )}
-      <Animated.View pointerEvents="none" style={{ position: 'absolute', left: end.x - w / 2, top: end.y - h / 2, zIndex: 40,
-        transform: [{ rotate: `${spot.rot}deg` }, { scale: reduce ? 1 : sq.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1.18, 0.94, 1] }) }] }}>
+      <Animated.View pointerEvents="none" renderToHardwareTextureAndroid shouldRasterizeIOS style={{ position: 'absolute', left: 0, top: 0, zIndex: 40,
+        opacity: v.interpolate({ inputRange: [0, 0.1, 2], outputRange: [0, 1, 1] }),
+        transform: [
+          { translateX: v.interpolate({ inputRange: [0, 1, 2], outputRange: [from.x - w / 2, from.x + (end.x - from.x) * 0.12 - w / 2, end.x - w / 2] }) },
+          { translateY: v.interpolate({ inputRange: [0, 1, 2], outputRange: [from.y - h / 2, lift, end.y - h / 2] }) },
+          { scale: Animated.multiply(flightScale, squash) },
+          { rotate: v.interpolate({ inputRange: [0, 1, 2], outputRange: ['0deg', `${spot.rot * -0.3}deg`, `${spot.rot}deg`] }) },
+        ] }}>
         <PlayingCard id={id} faceDown={false} width={w} court={court} />
       </Animated.View>
     </>
