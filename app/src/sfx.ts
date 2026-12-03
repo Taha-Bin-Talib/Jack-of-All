@@ -46,7 +46,9 @@ export function useGameSfx(g: any, me: string) {
     const t = ev.type;
     if (t === 'claim' || t === 'draw') playSfx('play');
     else if (t === 'call' || t === 'duel') playSfx('call');
-    else if (t === 'over') playSfx((g.loserId ?? g.thiefId) === me ? 'lose' : 'win');
+    else if (t === 'over') playSfx(g.winnerTeam != null ? (g.team === g.winnerTeam ? 'win' : 'lose') : (g.loserId ?? g.thiefId) === me ? 'lose' : 'win');
+    else if (t === 'trump' || t === 'trick' || t === 'collect') playSfx('tap');
+    else if (t === 'court' || t === 'deal') playSfx('call');
     else if (t === 'request' || t === 'pick') playSfx('tap');
     else if (t === 'info' && /passes/.test(ev.text || '')) playSfx('pass');
   }, [g.event?.seq]);

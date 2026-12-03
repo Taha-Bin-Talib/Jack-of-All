@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node src/index.js",
-    "test": "node test/run-all.js",
+    "test": "node test/run-all.js && node test/rung-test.js",
     "test:rules": "node test/run-all.js rules",
     "test:sim": "node test/run-all.js sim"
   },

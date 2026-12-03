@@ -7,9 +7,10 @@ import { nameOf } from '../ui';
 import Thulla from './Thulla';
 import Bluff from './Bluff';
 import Jack from './Jack';
+import Rung from './Rung';
 import type { RoomState } from '../types';
 
-const ACCENT: Record<string, string> = { thulla: colors.gold, bluff: colors.table.bad, jackthief: colors.text };
+const ACCENT: Record<string, string> = { thulla: colors.gold, bluff: colors.table.bad, jackthief: colors.text, rung: colors.gold };
 
 /* One frame for every game: header + menu on top, the game's own table in the middle, the result when it ends. */
 export default function GameShell({ room, local, onLeave }: { room: RoomState; local: boolean; onLeave: () => void }) {
@@ -30,6 +31,11 @@ export default function GameShell({ room, local, onLeave }: { room: RoomState; l
       title = g.loserId === me ? 'You are left holding the cards!' : g.loserId ? `${nameOf(P, g.loserId)} is left holding the cards!` : 'Game over';
       lines = g.winnerId ? [`${g.winnerId === me ? 'You' : nameOf(P, g.winnerId)} got out first`] : [];
       [...P].sort((a, b) => (seat(a.id)?.place || 99) - (seat(b.id)?.place || 99)).forEach(p => rows.push({ id: p.id, name: p.name, me: p.id === me, tag: p.id === g.loserId ? 'Holding the cards' : seat(p.id)?.place ? `Out · #${seat(p.id).place}` : 'Safe' }));
+    } else if (room.game === 'rung') {
+      const wt = g.winnerTeam, mine = g.team != null ? g.team === wt : null, names = (t: number) => g.teams[t].map((id: string) => nameOf(P, id)).join(' & ');
+      title = mine === null ? `${names(wt)} win the match!` : mine ? 'Your team wins the match!' : 'The other team wins the match.';
+      lines = [`Final score ${g.score[wt]}–${g.score[1 - wt]}`];
+      [wt, 1 - wt].forEach(t => g.teams[t].forEach((id: string) => rows.push({ id, name: nameOf(P, id), me: id === me, tag: t === wt ? `Winner · ${g.score[t]} pts` : `${g.score[t]} pts` })));
     } else {
       title = g.thiefId ? (g.thiefId === me ? 'You are the Jack Thief!' : `${nameOf(P, g.thiefId)} is the Jack Thief!`) : 'Draw';
       lines = g.thiefId ? ['Left holding the unmatched Jack.'] : [];
@@ -37,12 +43,12 @@ export default function GameShell({ room, local, onLeave }: { room: RoomState; l
       rows.sort((a, b) => (a.tag === 'Jack Thief' ? 1 : 0) - (b.tag === 'Jack Thief' ? 1 : 0));
     }
   }
-  const sub = local ? 'Offline table' : room.game === 'thulla' && g ? `Room ${room.code} · Trick ${g.trickNo}` : `Room ${room.code}`;
+  const sub = local ? 'Offline table' : room.game === 'thulla' && g ? `Room ${room.code} · Trick ${g.trickNo}` : room.game === 'rung' && g ? `Room ${room.code} · Deal ${g.dealNo}` : `Room ${room.code}`;
   return (
     <View style={{ flex: 1 }}>
       <GameHeader title={meta?.name || room.gameName} subtitle={sub} accent={ACCENT[room.game]} onMenu={() => setMenu(true)} watchers={watchers.length} onEye={() => setEye(true)} />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} nestedScrollEnabled keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} overScrollMode="never">
-        {room.game === 'thulla' ? <Thulla room={room} /> : room.game === 'bluff' ? <Bluff room={room} /> : <Jack room={room} />}
+        {room.game === 'thulla' ? <Thulla room={room} /> : room.game === 'bluff' ? <Bluff room={room} /> : room.game === 'rung' ? <Rung room={room} /> : <Jack room={room} />}
       </ScrollView>
       <GameResultModal visible={!!over} title={title} lines={lines} rows={rows} accent={ACCENT[room.game]}
         actions={<>

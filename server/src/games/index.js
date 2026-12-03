@@ -1,5 +1,5 @@
 'use strict';
-const list = [require('./thulla'), require('./bluff'), require('./jackthief')];
+const list = [require('./thulla'), require('./bluff'), require('./jackthief'), require('./rung')];
 const map = new Map(list.map(g => [g.id, g]));
 
 module.exports = {

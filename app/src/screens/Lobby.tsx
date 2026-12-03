@@ -6,7 +6,7 @@ import { GAMES, GameId } from '../games';
 import { LobbyTable, PlayerRow, RoomCode, isReady } from './lobby/parts';
 import { useLobbyEvents } from './lobby/useLobbyEvents';
 
-const SUIT: Record<string, string> = { thulla: 'S', bluff: 'D', jackthief: 'C' };
+const SUIT: Record<string, string> = { thulla: 'S', bluff: 'D', jackthief: 'C', rung: 'H' };
 
 export default function Lobby() {
   const { room, catalog, error, errSeq, conn } = useNet();

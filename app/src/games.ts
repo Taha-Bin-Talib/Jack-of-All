@@ -1,7 +1,7 @@
 /* Game catalogue for the UI. Player counts come straight from the game engine so they can never drift. */
 import { RULES } from './rules';
 
-export type GameId = 'thulla' | 'bluff' | 'jackthief';
+export type GameId = 'thulla' | 'bluff' | 'jackthief' | 'rung';
 export type GameMeta = {
   id: GameId; name: string; tagline: string; personality: string[]; blurb: string; accent: string;
   min: number; max: number; players: string; rulesPreview: string[]; rulesFull: string[];
@@ -18,9 +18,11 @@ const COPY: Record<GameId, Pick<GameMeta, 'name' | 'tagline' | 'personality' | '
     blurb: 'Play cards face-down, name a rank, and dare the table to call you out. Lie well — or pick up the pile.' },
   jackthief: { name: 'Jack Thief', tagline: 'Don’t get caught.', personality: ['Suspenseful', 'Mysterious', 'Playful'], accent: '#F1E8D5',
     blurb: 'Throw away your pairs, draw blind from your neighbour, and don’t be left holding the lone Jack.' },
+  rung: { name: 'Rung (Court Piece)', tagline: 'Name the trump.', personality: ['Teamwork', 'Tactical', 'Classic'], accent: '#C9A24B',
+    blurb: 'Two partnerships of two. Name the Rung, win seven of thirteen tricks — and chase a Court.' },
 };
 
-export const GAME_IDS: GameId[] = ['thulla', 'bluff', 'jackthief'];
+export const GAME_IDS: GameId[] = ['thulla', 'bluff', 'jackthief', 'rung'];
 export const GAMES: Record<GameId, GameMeta> = Object.fromEntries(GAME_IDS.map(id => [id, {
   id, ...COPY[id], ...count(id), players: range(id),
   rulesPreview: RULES[id].text.slice(0, 3), rulesFull: RULES[id].text,

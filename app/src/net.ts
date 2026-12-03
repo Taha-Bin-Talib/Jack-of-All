@@ -102,7 +102,7 @@ export function playOffline(game: string, name: string) {
   stopLocal();
   const rooms = require('./engine/rooms'), games = require('./engine/games'), net = require('./engine/net');
   const eng = games.get(game);
-  if (eng && eng.cfg) eng.cfg.BOT_MS = game === 'jackthief' ? 1200 : game === 'bluff' ? 1800 : 1400;   // bots move at a friendly pace
+  if (eng && eng.cfg) eng.cfg.BOT_MS = game === 'rung' ? 1100 : game === 'jackthief' ? 1200 : game === 'bluff' ? 1800 : 1400;   // bots move at a friendly pace
   const ws: any = { readyState: 1, room: null, pid: null, send: (str: string) => { try { onMsg(JSON.parse(str)); } catch {} } };
   set({ local: true, chat: [], error: null, room: null });
   rooms.handle(ws, { t: 'create', name, game });

@@ -21,5 +21,13 @@ export const RULES: Record<string, { title: string; text: string[] }> = {
     'First, everyone throws away their own pairs of the same rank: tap two cards of the same rank and they go to the thrown-away pile, where everyone can see them. Tap Done when you have no pairs left.',
     'Then take turns drawing one face-down card from the next player. You are shown which card you picked and it joins your hand. If it matches a card you hold, tap the two cards to throw the pair away yourself, then tap Done.',
     'The player left holding the unmatched Jack is the Jack Thief — and loses!',
-    'You have 1 minute to draw, or a random card is drawn for you.' ] },
+    'You have 30 seconds to draw, or a random card is drawn for you.' ] },
+  rung: { title: 'Rung — Court Piece (4 players)', text: [
+    'Four players in two partnerships — partners sit opposite each other. Play passes to the right (anti-clockwise).',
+    'Each player gets 5 cards. The player to the dealer’s right looks at them and names the Rung (trump suit); then 8 more cards are dealt to everyone and that player leads.',
+    'Follow the suit that was led if you can. With none of it, you may play a trump to win the trick, or discard anything.',
+    'The highest trump wins a trick; with no trump, the highest card of the suit led. The winner leads the next trick. Tap a card to play it.',
+    'The first team to win 7 of the 13 tricks wins the deal (1 point). A Court — seven tricks to none — earns a bonus point (optional). The losing team deals next.',
+    'Double Sir (optional variation): tricks collect in a pile instead of being taken. Win two tricks in a row (from the third trick on) to collect the whole pile for your team. Whoever wins the 13th trick takes what is left. A team scores once it has collected 7 tricks.',
+    'First team to the match target wins. You have 30 seconds per move, or a card is played for you.' ] },
 };
