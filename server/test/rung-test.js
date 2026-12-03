@@ -98,3 +98,13 @@ let deals = 0, courts = 0;
   console.log(`rung ok: ${n} rule checks, 25 matches (half Double Sir), ${deals} deals, ${courts} courts`);
   process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
+{
+  const rg = require('../src/games/rung'); const assert2 = require('assert');
+  for (let k = 0; k < 100; k++) {
+    const pl = ['a', 'b', 'c', 'd'].map(id => ({ id, name: id, hand: [] })); const picks = [[0, 0, 1, 1], [0, null, null, 1], [null, null, null, null], [1, null, 1, null]][k % 4];
+    pl.forEach((p, i) => { p.team = picks[i]; }); const room = { players: pl.slice() }; rg.arrange(room);
+    const ti = id => room.players.findIndex(p => p.id === id) % 2, ids = ['a', 'b', 'c', 'd'];
+    picks.forEach((t, i) => picks.forEach((t2, j) => { if (t !== null && t2 !== null && i !== j) assert2.strictEqual(t === t2, ti(ids[i]) === ti(ids[j])); }));
+  }
+  console.log('team arrangement ok');
+}
