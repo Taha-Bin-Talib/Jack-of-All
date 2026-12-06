@@ -62,9 +62,9 @@ export default function Thulla({ room }: { room: RoomState }) {
   const invalid = () => show(!myTurn ? 'Wait for your turn.' : g.firstTrick ? 'First round: follow ♠, or throw a card below 10.' : g.leadSuit ? `You must follow ${SUIT[g.leadSuit]} — you still hold one.` : 'That card can’t be played right now.');
   const rows = P.map(p => { const sd = seat(p.id); return { id: p.id, name: p.name, count: sd?.count, out: sd?.out, me: p.id === me, away: !p.connected, active: g.turn === p.id || g.pick?.pid === p.id || g.consent?.targetId === p.id }; });
   return (
-    <Animated.View style={[{ flex: 1 }, shaker.style]}>
+    <Animated.View style={[{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }, shaker.style]}>
       <ScoreBoard rows={rows} label="Still in the game" />
-      <View style={{ flex: 1, marginBottom: 30 }}>
+      <View style={{ flex: 1 }}>
       <EventToast ev={g.event} />
       <GameTable players={P} meId={me} tone="thulla">
         {geo => (
@@ -120,15 +120,15 @@ export default function Thulla({ room }: { room: RoomState }) {
           <View style={st.backs}>{g.you.reveal.hand.map((c: string) => <PlayingCard key={c} id={c} width={34} />)}</View>
         </GamePanel>
       )}
-      {g.you.canRequest && <GameActionButton title={`Ask ${g.you.requestTarget} for their hand`} kind="quiet" style={{ marginHorizontal: spacing.lg, marginBottom: spacing.xs }} onPress={() => act('request')} />}
-      {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg, marginBottom: 2 }}><TurnTimer ms={g.timer.ms} /></View>}
+      {g.you.canRequest && <GameActionButton title={`Ask ${g.you.requestTarget} for their hand`} kind="quiet" onPress={() => act('request')} />}
+      {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg }}><TurnTimer ms={g.timer.ms} /></View>}
 
       {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
-        <>
+        <View style={{ gap: spacing.sm }}>
         <VisibilityTag kind="private" text="Your hand · only you" />
         <CardHand cards={g.forfeit && g.forfeit.pid === me ? [] : g.you.hand} legal={myTurn ? g.you.legal : undefined} animateIn={fresh} onTap={c => (myTurn ? act('play', { card: c }) : invalid())} onInvalid={invalid} />
         {g.you.hand.length === 0 && !g.forfeit && <AppText variant="title" tone="gold" style={st.hint}>You are out — safe!</AppText>}
-        </>
+        </View>
       )}
     </Animated.View>
   );

@@ -56,9 +56,9 @@ export default function Bluff({ room }: { room: RoomState }) {
   const rows = P.map(p => { const sd = g.seats.find((x: any) => x.id === p.id); return { id: p.id, name: p.name, count: sd?.count, out: sd?.out, me: p.id === me, away: !p.connected, active: g.turn === p.id }; });
   const tapCard = (c: string) => { if (max) toggle(c); else show(g.reveal ? 'Wait — the cards are being revealed.' : `Wait for ${nameOf(P, g.turn)} — it is not your turn.`); };
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }}>
       <ScoreBoard rows={rows} label="Cards in hand (public)" />
-      <View style={{ flex: 1, marginBottom: 30 }}>
+      <View style={{ flex: 1 }}>
       <EventToast ev={g.event} />
       <GameTable players={P} meId={me} tone="bluff">
         {geo => (
@@ -116,14 +116,14 @@ export default function Bluff({ room }: { room: RoomState }) {
           ) : (
             <AppText variant="title" style={st.hint}>{g.turn ? `Waiting for ${nameOf(P, g.turn)}…` : ''}</AppText>
           )}
-          {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg, marginBottom: 2 }}><TurnTimer ms={g.timer.ms} /></View>}
+          {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg }}><TurnTimer ms={g.timer.ms} /></View>}
         </>
       )}
       {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
-        <>
+        <View style={{ gap: spacing.sm }}>
         <VisibilityTag kind="private" text="Your hand · only you" />
         <CardHand cards={[...g.you.hand].sort((a: string, b: string) => parseInt(a, 10) - parseInt(b, 10))} selected={sel} animateIn={fresh} onTap={tapCard} />
-        </>
+        </View>
       )}
     </View>
   );
@@ -131,7 +131,7 @@ export default function Bluff({ room }: { room: RoomState }) {
 
 const st = StyleSheet.create({
   hint: { textAlign: 'center', paddingHorizontal: spacing.lg, minHeight: 24, fontFamily: fontFamily.semibold },
-  vis: { alignItems: 'center', marginVertical: 2 },
+  vis: { alignItems: 'center' },
   claim: { position: 'absolute', alignItems: 'center', backgroundColor: colors.card.face, borderRadius: radii.sm, paddingVertical: 2, borderWidth: borders.hair, borderColor: colors.card.edge },
   row: { flexDirection: 'row', gap: spacing.sm },
   revealRow: { flexDirection: 'row', gap: 6, justifyContent: 'center', marginTop: spacing.sm },
