@@ -80,6 +80,6 @@ const st = StyleSheet.create({
   scrim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: colors.scrim },
   dialog: { width: '100%', maxWidth: 400, backgroundColor: colors.bgAlt, padding: spacing.xl, borderRadius: radii.lg, borderWidth: borders.hair, borderColor: colors.goldDim, shadowColor: '#000', shadowOpacity: 0.55, shadowRadius: 24, shadowOffset: { width: 0, height: 12 }, elevation: 16 },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  option: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, minHeight: 76, borderRadius: radii.md, backgroundColor: '#2D5646', borderWidth: 0, borderTopWidth: 1.5, borderTopColor: '#4A7A66', borderBottomWidth: 5, borderBottomColor: '#0D241C' },
-  optionDown: { borderBottomWidth: 2, marginTop: 3, marginBottom: -3 },
+  option: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, minHeight: 76, borderRadius: radii.md, backgroundColor: colors.bgAlt, borderWidth: borders.hair, borderColor: colors.line },
+  optionDown: { opacity: 0.8 },
 });

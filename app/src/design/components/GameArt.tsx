@@ -59,17 +59,22 @@ function JackArt({ w, h }: A) {
   );
 }
 
-/* ── Rung: four trump aces fanned, partners across ── */
+/* ── Rung: two partnerships face to face — the red aces against the black, the trump pip between them ── */
 function RungArt({ w, h }: A) {
-  const cw = Math.min(w * 0.27, h * 0.5), ids = ['14S', '14H', '14D', '14C'], m = Math.max(6, w * 0.035);
+  const cw = Math.min(w * 0.2, h * 0.5), m = Math.max(6, w * 0.035), top = h * 0.5 - cw * 0.7;
+  const pair = (ids: string[], cx: number, tilt: number) => ids.map((id, i) => (
+    <View key={id} style={[{ position: 'absolute', left: cx - cw / 2 + (i ? 1 : -1) * cw * 0.34, top: top + (i ? 0.02 : 0) * h, transform: [{ rotate: `${(i ? 1 : -1) * tilt}deg` }] }, st.lift]}>
+      <PlayingCard id={id} width={cw} />
+    </View>
+  ));
   return (
-    <View style={[st.box, { width: w, height: h, backgroundColor: '#1D2F4A' }]}>
+    <View style={[st.box, { width: w, height: h, backgroundColor: colors.table.wood }]}>
       <View style={{ position: 'absolute', left: m, top: m, right: m, bottom: m, borderWidth: 1, borderColor: colors.gold, opacity: 0.8 }} />
-      {ids.map((id, i) => (
-        <View key={id} style={{ position: 'absolute', left: w / 2 - cw / 2, top: h * 0.2, transform: [{ rotate: `${(i - 1.5) * 17}deg` }], transformOrigin: '50% 135%' as any }}>
-          <PlayingCard id={id} width={cw} />
-        </View>
-      ))}
+      <View style={{ position: 'absolute', left: w / 2, top: m + 4, bottom: m + 4, width: 1, backgroundColor: colors.goldDim }} />
+      <View style={{ position: 'absolute', left: w / 2 - h * 0.3, top: h * 0.2, width: h * 0.6, height: h * 0.6, alignItems: 'center', justifyContent: 'center', opacity: 0.2 }}><Suit s="H" size={h * 0.56} color={colors.gold} /></View>
+      {pair(['14H', '14D'], w * 0.285, 7)}
+      {pair(['14S', '14C'], w * 0.715, 7)}
+      <View style={{ position: 'absolute', left: w / 2 - 9, top: h * 0.5 - 9, width: 18, height: 18, borderRadius: 9, backgroundColor: colors.table.wood, borderWidth: 1, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' }}><Suit s="H" size={10} color={colors.gold} /></View>
     </View>
   );
 }
