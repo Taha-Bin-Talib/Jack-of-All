@@ -5,7 +5,7 @@ import { AppText } from './AppText';
 import { Suit } from '../../ui';
 
 /* Each game is marked by one suit — a meaningful emblem rather than a decorative icon. */
-const EMBLEM: Record<string, { s: string; red: boolean }> = { thulla: { s: 'S', red: false }, bluff: { s: 'D', red: true }, jackthief: { s: 'C', red: false } };
+const EMBLEM: Record<string, { s: string; red: boolean }> = { thulla: { s: 'S', red: false }, bluff: { s: 'D', red: true }, jackthief: { s: 'C', red: false }, rung: { s: 'H', red: true } };
 
 export function GameTile({ gameId, title, meta, description, selected, onPress }: { gameId: 'thulla' | 'bluff' | 'jackthief' | string; title: string; meta: string; description?: string; selected?: boolean; onPress?: () => void }) {
   const e = EMBLEM[gameId] || EMBLEM.thulla;

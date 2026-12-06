@@ -59,9 +59,25 @@ function JackArt({ w, h }: A) {
   );
 }
 
+/* ── Rung: four trump aces fanned, partners across ── */
+function RungArt({ w, h }: A) {
+  const cw = Math.min(w * 0.27, h * 0.5), ids = ['14S', '14H', '14D', '14C'], m = Math.max(6, w * 0.035);
+  return (
+    <View style={[st.box, { width: w, height: h, backgroundColor: '#1D2F4A' }]}>
+      <View style={{ position: 'absolute', left: m, top: m, right: m, bottom: m, borderWidth: 1, borderColor: colors.gold, opacity: 0.8 }} />
+      {ids.map((id, i) => (
+        <View key={id} style={{ position: 'absolute', left: w / 2 - cw / 2, top: h * 0.2, transform: [{ rotate: `${(i - 1.5) * 17}deg` }], transformOrigin: '50% 135%' as any }}>
+          <PlayingCard id={id} width={cw} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export function GameArt({ gameId, width, height }: { gameId: string; width: number; height: number }) {
   if (gameId === 'bluff') return <BluffArt w={width} h={height} />;
   if (gameId === 'jackthief') return <JackArt w={width} h={height} />;
+  if (gameId === 'rung') return <RungArt w={width} h={height} />;
   return <ThullaArt w={width} h={height} />;
 }
 const st = StyleSheet.create({

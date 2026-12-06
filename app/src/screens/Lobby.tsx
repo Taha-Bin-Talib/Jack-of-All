@@ -6,7 +6,7 @@ import { GAMES, GameId } from '../games';
 import { LobbyTable, PlayerRow, RoomCode, isReady } from './lobby/parts';
 import { useLobbyEvents } from './lobby/useLobbyEvents';
 
-const SUIT: Record<string, string> = { thulla: 'S', bluff: 'D', jackthief: 'C' };
+const SUIT: Record<string, string> = { thulla: 'S', bluff: 'D', jackthief: 'C', rung: 'H' };
 
 export default function Lobby() {
   const { room, catalog, error, errSeq, conn } = useNet();
@@ -50,8 +50,30 @@ export default function Lobby() {
 
       <RoomCode code={room.code} gameName={meta?.name || room.gameName} />
 
-      <SectionHeading title="Around the table" />
-      <LobbyTable players={players} meId={me} hostId={room.hostId} seats={Math.max(min, Math.min(max, n + 1))} suit={SUIT[room.game] || 'S'} />
+      {info?.teams ? (
+        <>
+          <SectionHeading title="Pick your team" />
+          <View style={st.teams}>
+            {[0, 1].map(t => {
+              const members = players.filter(p => p.team === t), mine = meP?.team === t, full = members.length >= 2;
+              return (
+                <View key={t} style={[st.tcol, mine && { borderColor: colors.gold }]}>
+                  <AppText variant="title" style={{ textAlign: 'center' }}>Team {t + 1}</AppText>
+                  {members.map(p => <View key={p.id} style={st.tm}><AppText variant="bodySm" numberOfLines={1}>{p.id === me ? 'You' : p.name}{p.id === room.hostId ? ' ★' : ''}</AppText></View>)}
+                  {Array.from({ length: Math.max(0, 2 - members.length) }).map((_, i) => <View key={'o' + i} style={[st.tm, st.tmEmpty]}><AppText variant="caption" tone="muted">open seat</AppText></View>)}
+                  {!spec && <SecondaryButton title={mine ? 'You’re here' : full ? 'Full' : `Join Team ${t + 1}`} size="sm" disabled={mine || full} onPress={() => send({ t: 'team', team: t })} />}
+                </View>
+              );
+            })}
+          </View>
+          {players.some(p => p.team !== 0 && p.team !== 1) && <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>Not picked yet: {players.filter(p => p.team !== 0 && p.team !== 1).map(p => p.id === me ? 'You' : p.name).join(', ')} — anyone left over is placed in the open seats. Partners sit opposite each other.</AppText>}
+        </>
+      ) : (
+        <>
+          <SectionHeading title="Around the table" />
+          <LobbyTable players={players} meId={me} hostId={room.hostId} seats={Math.max(min, Math.min(max, n + 1))} suit={SUIT[room.game] || 'S'} />
+        </>
+      )}
       <AppText variant="body" tone={status.tone === 'gold' ? 'gold' : 'muted'} accessibilityLiveRegion="polite"
         style={[{ textAlign: 'center', marginTop: spacing.sm }, status.tone === 'warn' && { color: '#E2B1B6' }]}>{status.text}</AppText>
 
@@ -125,6 +147,10 @@ const st = StyleSheet.create({
   toastSlot: { minHeight: 44, justifyContent: 'center', alignItems: 'center', marginBottom: spacing.sm },
   toast: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, borderRadius: radii.md, borderWidth: borders.hair, borderColor: colors.line, backgroundColor: colors.surface },
   hint: { textAlign: 'center', marginTop: spacing.sm },
+  teams: { flexDirection: 'row', gap: spacing.sm },
+  tcol: { flex: 1, gap: 6, padding: spacing.sm, borderRadius: radii.md, borderWidth: 2, borderColor: colors.line, backgroundColor: colors.surface },
+  tm: { paddingVertical: 8, borderRadius: radii.sm ?? 8, backgroundColor: 'rgba(255,255,255,.08)', alignItems: 'center' },
+  tmEmpty: { backgroundColor: 'transparent', borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line },
   err: { marginTop: spacing.md, padding: spacing.md, borderRadius: radii.md, borderWidth: borders.hair, borderColor: colors.oxblood, backgroundColor: 'rgba(118,47,54,0.35)' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: { flexGrow: 1, minWidth: 96, paddingVertical: spacing.md, paddingHorizontal: spacing.md, borderRadius: radii.md, backgroundColor: '#2D5646', borderTopWidth: 1.5, borderTopColor: '#4A7A66', borderBottomWidth: 5, borderBottomColor: '#0D241C' },
