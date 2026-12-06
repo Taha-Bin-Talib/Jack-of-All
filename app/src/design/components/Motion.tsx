@@ -2,7 +2,7 @@ import React from 'react';
 import { AccessibilityInfo, Animated, Easing } from 'react-native';
 import { durations } from '../tokens';
 
-/* true when the phone asks for reduced motion — decorative animation then becomes instant */
+/* true when the phone asks for reduced motion - decorative animation then becomes instant */
 let cachedReduce = false;   // remembered so components that mount later know the setting straight away
 export function useReduceMotion() {
   const [r, setR] = React.useState(cachedReduce);

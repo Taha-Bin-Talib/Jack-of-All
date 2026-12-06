@@ -59,7 +59,7 @@ function JackArt({ w, h }: A) {
   );
 }
 
-/* ── Rung: two partnerships face to face — the red aces against the black, the trump pip between them ── */
+/* ── Rung: two partnerships face to face - the red aces against the black, the trump pip between them ── */
 function RungArt({ w, h }: A) {
   const cw = Math.min(w * 0.2, h * 0.5), m = Math.max(6, w * 0.035), top = h * 0.5 - cw * 0.7;
   const pair = (ids: string[], cx: number, tilt: number) => ids.map((id, i) => (

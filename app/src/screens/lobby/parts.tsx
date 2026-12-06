@@ -13,7 +13,7 @@ export function RoomCode({ code, gameName }: { code: string; gameName: string })
   const [copied, setCopied] = React.useState(false);
   React.useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(false), 1800); return () => clearTimeout(t); }, [copied]);
   const copy = async () => { try { await Clipboard.setStringAsync(code); setCopied(true); } catch {} };
-  const share = () => Share.share({ message: `Join my ${gameName} table on Jack of All — room code ${code}` }).catch(() => {});
+  const share = () => Share.share({ message: `Join my ${gameName} table on Jack of All - room code ${code}` }).catch(() => {});
   return (
     <View>
       <AppText variant="label" tone="muted" style={{ textAlign: 'center' }}>Room code</AppText>

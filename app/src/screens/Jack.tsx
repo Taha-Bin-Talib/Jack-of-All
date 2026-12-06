@@ -48,17 +48,17 @@ export default function Jack({ room }: { room: RoomState }) {
     if (!throwing) return show(g.stage === 'turn' ? 'Wait for your turn to draw.' : 'You can’t throw cards right now.');
     if (pick === c) return setPick(null);
     if (pick && rankOf(pick) === rankOf(c)) { act('throw', { cards: [pick, c] }); return setPick(null); }
-    if (pick && rankOf(pick) !== rankOf(c)) show('Those two are not a pair — a pair is two cards of the same rank.');
+    if (pick && rankOf(pick) !== rankOf(c)) show('Those two are not a pair - a pair is two cards of the same rank.');
     setPick(c);
   };
   const thrown: string[] = [...g.thrown].sort((a, b) => rankOf(a) - rankOf(b));
   const SYM: Record<string, string> = { S: '♠', H: '♥', D: '♦', C: '♣' };
   const drawnName = drawn ? `${rankLabel(rankOf(drawn))}${SYM[suitOf(drawn)]}` : '';
   const resolver = g.turn && !myTurn ? nameOf(P, g.turn) : '';
-  const hint = resolving ? (g.you.pairs ? `You picked ${drawnName} — tap the two matching cards to throw the pair away` : `You picked ${drawnName} — no pair, tap Done`)
+  const hint = resolving ? (g.you.pairs ? `You picked ${drawnName} - tap the two matching cards to throw the pair away` : `You picked ${drawnName} - no pair, tap Done`)
     : g.stage === 'resolve' && resolver ? `${resolver} picked a card and is checking for a pair…`
-    : sorting ? (g.you.done ? 'Waiting for the others to finish…' : g.you.pairs ? 'Tap two cards of the same rank to throw the pair away' : 'No pairs left — tap Done')
-    : myTurn ? `Your turn — draw a card from ${nameOf(P, pk.fromId)}` : pk ? `${nameOf(P, pk.pid)} is drawing from ${nameOf(P, pk.fromId)}` : '';
+    : sorting ? (g.you.done ? 'Waiting for the others to finish…' : g.you.pairs ? 'Tap two cards of the same rank to throw the pair away' : 'No pairs left - tap Done')
+    : myTurn ? `Your turn - draw a card from ${nameOf(P, pk.fromId)}` : pk ? `${nameOf(P, pk.pid)} is drawing from ${nameOf(P, pk.fromId)}` : '';
   const rows = P.map(p => { const sd = g.seats.find((x: any) => x.id === p.id); return { id: p.id, name: p.name, count: sd?.count, me: p.id === me, away: !p.connected, active: g.turn === p.id, tag: sorting ? (sd?.ready ? 'done' : 'sorting') : undefined }; });
   return (
     <View style={{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }}>
@@ -96,7 +96,7 @@ export default function Jack({ room }: { room: RoomState }) {
       {myTurn && pk && (
         <GamePanel title={`Draw one from ${nameOf(P, pk.fromId)}`}>
           <View style={st.backs}>{Array.from({ length: pk.n }).map((_, i) => <PlayingCard key={i} faceDown width={44} onPress={() => act('draw', { i })} />)}</View>
-          <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>You can’t see these cards — pick any one.</AppText>
+          <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>You can’t see these cards - pick any one.</AppText>
         </GamePanel>
       )}
       {resolving && drawn && (
@@ -105,7 +105,7 @@ export default function Jack({ room }: { room: RoomState }) {
             <FlipCard key={g.last?.id} id={drawn} width={46} court />
             <View style={{ flex: 1 }}>
               <AppText variant="label" tone="muted">You picked</AppText>
-              <AppText variant="bodySm" style={{ marginBottom: spacing.sm }}>{g.you.pairs ? 'Throw the new pair away, then tap Done.' : 'No pair — tap Done.'}</AppText>
+              <AppText variant="bodySm" style={{ marginBottom: spacing.sm }}>{g.you.pairs ? 'Throw the new pair away, then tap Done.' : 'No pair - tap Done.'}</AppText>
               <GameActionButton title="Done" disabled={g.you.pairs} onPress={() => act('done')} />
             </View>
           </View>
@@ -121,7 +121,7 @@ export default function Jack({ room }: { room: RoomState }) {
           </ScrollView>
         </View>
       )}
-      {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
+      {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating - no cards are shown" /> : (
         <View style={{ gap: spacing.sm }}>
         <VisibilityTag kind="private" text="Your hand · only you" />
         <CardHand cards={hand} selected={pick ? [pick] : []} glow={glow} court animateIn={fresh} onTap={onTap} />

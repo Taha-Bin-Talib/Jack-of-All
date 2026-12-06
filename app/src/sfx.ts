@@ -1,4 +1,4 @@
-/* Sound effects — short synthesised clips in assets/sfx. A few players per sound are rotated so quick repeats overlap
+/* Sound effects - short synthesised clips in assets/sfx. A few players per sound are rotated so quick repeats overlap
    instead of cutting each other off. Everything is wrapped in try/catch: sound is a nicety, never a crash. */
 import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';

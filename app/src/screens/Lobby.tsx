@@ -32,12 +32,12 @@ export default function Lobby() {
 
   /* one honest status line for every state the table can be in */
   let status: { text: string; tone: 'gold' | 'muted' | 'warn' };
-  if (spec) status = room.you.join === 'now' ? { text: 'You’re spectating — a seat is free, you can take it.', tone: 'gold' } : { text: `You’re spectating — the table is full (${n}/${max}).`, tone: 'muted' };
-  else if (conn !== 'online') status = { text: 'Connection lost — trying to reconnect…', tone: 'warn' };
+  if (spec) status = room.you.join === 'now' ? { text: 'You’re spectating - a seat is free, you can take it.', tone: 'gold' } : { text: `You’re spectating - the table is full (${n}/${max}).`, tone: 'muted' };
+  else if (conn !== 'online') status = { text: 'Connection lost - trying to reconnect…', tone: 'warn' };
   else if (starting) status = { text: 'Game starting…', tone: 'gold' };
-  else if (n < min) status = { text: `Waiting for players — need ${min - n} more`, tone: 'muted' };
+  else if (n < min) status = { text: `Waiting for players - need ${min - n} more`, tone: 'muted' };
   else if (away.length) status = { text: `Waiting for ${away.map(p => p.name).join(', ')} to reconnect`, tone: 'warn' };
-  else if (allReady) status = { text: host ? 'Everyone is ready — deal the cards!' : `Everyone is ready — waiting for ${hostName} to start`, tone: 'gold' };
+  else if (allReady) status = { text: host ? 'Everyone is ready - deal the cards!' : `Everyone is ready - waiting for ${hostName} to start`, tone: 'gold' };
   else status = { text: `${readyN} of ${n} ready`, tone: 'muted' };
 
   return (
@@ -66,7 +66,7 @@ export default function Lobby() {
               );
             })}
           </View>
-          {players.some(p => p.team !== 0 && p.team !== 1) && <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>Not picked yet: {players.filter(p => p.team !== 0 && p.team !== 1).map(p => p.id === me ? 'You' : p.name).join(', ')} — anyone left over is placed in the open seats. Partners sit opposite each other.</AppText>}
+          {players.some(p => p.team !== 0 && p.team !== 1) && <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>Not picked yet: {players.filter(p => p.team !== 0 && p.team !== 1).map(p => p.id === me ? 'You' : p.name).join(', ')} - anyone left over is placed in the open seats. Partners sit opposite each other.</AppText>}
         </>
       ) : (
         <>
@@ -90,7 +90,7 @@ export default function Lobby() {
               onPress={() => { setStarting(true); send({ t: 'start' }); }} />
             {n < min
               ? <AppText variant="caption" tone="muted" style={st.hint}>The game needs at least {min} players.</AppText>
-              : !allReady && canStart ? <AppText variant="caption" tone="muted" style={st.hint}>Not everyone is ready yet — you can still start.</AppText> : null}
+              : !allReady && canStart ? <AppText variant="caption" tone="muted" style={st.hint}>Not everyone is ready yet - you can still start.</AppText> : null}
           </>
         ) : (
           <>

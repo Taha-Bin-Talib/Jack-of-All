@@ -10,7 +10,7 @@ import type { Ctx } from './types';
 export default function HomeMain({ c }: { c: Ctx }) {
   const { height } = useWindowDimensions();
   const [play, setPlay] = React.useState(false), [h, setH] = React.useState(0);
-  const rowH = Math.max(96, Math.min(240, Math.floor((h - 2 * spacing.md) / 3)));   // three rows share the space; scroll only if the phone is tiny
+  const rowH = Math.max(76, Math.min(104, Math.floor((h - (GAME_IDS.length - 1) * spacing.md) / GAME_IDS.length)));   // compact rows: all four games fit on one screen, scroll only on a tiny phone
   return (
     <ScreenContainer safe={false}>
       {/* header */}
@@ -26,13 +26,12 @@ export default function HomeMain({ c }: { c: Ctx }) {
       </View>
       <View style={st.rule} />
 
-      {/* about the games — tap one to see how it plays */}
-      <View style={{ paddingTop: spacing.lg }}>
+      {/* about the games - tap one to see how it plays */}
+      <View style={{ paddingTop: spacing.md }}>
         <AppText variant="label" tone="gold">{GAME_IDS.length} games</AppText>
-        <AppText variant="display" style={{ marginTop: spacing.xs }}>Pick a game</AppText>
-        {height >= 620 && <AppText variant="bodySm" tone="muted" style={{ marginTop: spacing.sm }}>Tap a game to see how it plays, or press Play to start a table.</AppText>}
+        <AppText variant="h1" style={{ marginTop: spacing.xs }}>Pick a game</AppText>
       </View>
-      <View style={{ flex: 1, marginTop: spacing.lg }} onLayout={e => setH(e.nativeEvent.layout.height)}>
+      <View style={{ flex: 1, marginTop: spacing.md }} onLayout={e => setH(e.nativeEvent.layout.height)}>
         {h > 0 && (
           <ScrollView showsVerticalScrollIndicator={false} overScrollMode="never" contentContainerStyle={{ gap: spacing.md }}>
             {GAME_IDS.map(id => <GameRow key={id} game={GAMES[id]} height={rowH} onPress={() => c.nav.push({ k: 'game', id })} />)}

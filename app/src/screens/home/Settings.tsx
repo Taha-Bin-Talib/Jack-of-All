@@ -19,7 +19,7 @@ export function Settings({ c }: { c: Ctx }) {
     <ScreenContainer scroll safe={false}>
       <AppHeader title="Settings" onBack={c.nav.pop} />
       <View style={{ marginTop: spacing.md }}>
-        <Row title="Sound effects" sub={sound ? 'On — tap to turn off' : 'Off — tap to turn on'} onPress={() => setSfxEnabled(!sound)} />
+        <Row title="Sound effects" sub={sound ? 'On - tap to turn off' : 'Off - tap to turn on'} onPress={() => setSfxEnabled(!sound)} />
         <Row title="Profile" sub={c.name ? `Playing as ${c.name}` : 'Choose a display name'} onPress={() => c.nav.push({ k: 'profile' })} />
         <Row title="How to play" sub="Rules for all three games" onPress={() => c.nav.push({ k: 'rules' })} />
       </View>

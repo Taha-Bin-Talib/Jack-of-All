@@ -54,7 +54,7 @@ export default function Bluff({ room }: { room: RoomState }) {
   const claimTxt = claim ? plural(claim.rank, claim.count) : '';
   const say = sel.length && rk ? `“${plural(rk, sel.length)}”` : '';
   const rows = P.map(p => { const sd = g.seats.find((x: any) => x.id === p.id); return { id: p.id, name: p.name, count: sd?.count, out: sd?.out, me: p.id === me, away: !p.connected, active: g.turn === p.id }; });
-  const tapCard = (c: string) => { if (max) toggle(c); else show(g.reveal ? 'Wait — the cards are being revealed.' : `Wait for ${nameOf(P, g.turn)} — it is not your turn.`); };
+  const tapCard = (c: string) => { if (max) toggle(c); else show(g.reveal ? 'Wait - the cards are being revealed.' : `Wait for ${nameOf(P, g.turn)} - it is not your turn.`); };
   return (
     <View style={{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }}>
       <ScoreBoard rows={rows} label="Cards in hand (public)" />
@@ -85,14 +85,14 @@ export default function Bluff({ room }: { room: RoomState }) {
       <NoticeBar notice={notice} />
 
       {g.reveal ? (
-        <GamePanel title={`${nameOf(P, g.reveal.callerId)} called — ${g.reveal.truthful ? 'TRUTH!' : 'BLUFF!'}`} accent={g.reveal.truthful ? colors.table.good : colors.table.bad}>
+        <GamePanel title={`${nameOf(P, g.reveal.callerId)} called - ${g.reveal.truthful ? 'TRUTH!' : 'BLUFF!'}`} accent={g.reveal.truthful ? colors.table.good : colors.table.bad}>
           <View style={st.revealRow}>{g.reveal.cards.map((c: string, i: number) => <FlipCard key={c} id={c} width={46} delay={i * 160} />)}</View>
           <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>{nameOf(P, g.reveal.loserId)} picks up {g.reveal.taken} cards</AppText>
         </GamePanel>
       ) : (
         <>
           {opening ? (
-            <GamePanel title="Your turn — open the round">
+            <GamePanel title="Your turn - open the round">
               <AppText variant="bodySm" style={{ textAlign: 'center' }}><AppText variant="bodySm" tone="gold">1</AppText>  Tap 1 to 4 cards{sel.length ? ` · ${sel.length} selected` : ''}     <AppText variant="bodySm" tone="gold">2</AppText>  Say what they are (you may bluff)</AppText>
               <View style={st.ranks}>
                 {RANKS.map(r => (
@@ -101,11 +101,11 @@ export default function Bluff({ room }: { room: RoomState }) {
                   </Pressable>
                 ))}
               </View>
-              <GameActionButton title={say ? `Play ${sel.length} card${sel.length > 1 ? 's' : ''} — say ${say}` : !sel.length ? 'Pick your cards first' : 'Now pick a rank'} disabled={!sel.length || !rk}
+              <GameActionButton title={say ? `Play ${sel.length} card${sel.length > 1 ? 's' : ''} - say ${say}` : !sel.length ? 'Pick your cards first' : 'Now pick a rank'} disabled={!sel.length || !rk}
                 style={{ marginTop: spacing.sm }} onPress={() => { act('open', { rank: rk, cards: sel }); setSel([]); }} />
             </GamePanel>
           ) : responding ? (
-            <GamePanel title={g.you.own ? `Everyone passed — your play stands: ${claimTxt}` : `${nameOf(P, claim.by)} says: ${claimTxt}`}>
+            <GamePanel title={g.you.own ? `Everyone passed - your play stands: ${claimTxt}` : `${nameOf(P, claim.by)} says: ${claimTxt}`}>
               <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center', marginBottom: spacing.sm }}>{g.you.own ? 'Add 1–4 more cards to the pile, or pass to throw it away' : 'Call their bluff, add 1–4 more cards to the pile, or pass'}{sel.length ? `  ·  ${sel.length} selected` : ''}</AppText>
               <View style={st.row}>
                 {!g.you.own && <GameActionButton title="Call Bluff" kind="danger" flex disabled={!g.you.canCall} onPress={() => act('call')} />}
@@ -119,7 +119,7 @@ export default function Bluff({ room }: { room: RoomState }) {
           {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg }}><TurnTimer ms={g.timer.ms} /></View>}
         </>
       )}
-      {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
+      {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating - no cards are shown" /> : (
         <View style={{ gap: spacing.sm }}>
         <VisibilityTag kind="private" text="Your hand · only you" />
         <CardHand cards={[...g.you.hand].sort((a: string, b: string) => parseInt(a, 10) - parseInt(b, 10))} selected={sel} animateIn={fresh} onTap={tapCard} />

@@ -5,7 +5,7 @@ import { TextStyle } from 'react-native';
 export const fontFamily = {
   display: 'Gelasio_700Bold',                // app name, game titles, hero + section headings
   displaySemi: 'Gelasio_600SemiBold',         // card titles, tagline
-  card: 'Roboto_700Bold',                     // playing-card faces — bold sans, same as the website's Thulla cards
+  card: 'Roboto_700Bold',                     // playing-card faces - bold sans, same as the website's Thulla cards
   regular: 'Gelasio_400Regular',
   medium: 'Gelasio_500Medium',
   semibold: 'Gelasio_700Bold',

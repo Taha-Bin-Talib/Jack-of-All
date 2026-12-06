@@ -17,7 +17,7 @@ export default function JoinRoom({ c }: { c: Ctx }) {
       <AppHeader title="Join a room" subtitle="Take a seat at a friend’s table" onBack={c.nav.pop} />
       <AppText variant="body" tone="muted" style={{ marginTop: spacing.xl, textAlign: 'center' }}>Enter the four-letter code your host is showing.</AppText>
       <View style={{ marginTop: spacing.xl }}><CodeInput value={code} onChange={setCode} autoFocus /></View>
-      <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.md }}>{code.length === 0 ? 'Letters only — it is not case-sensitive.' : ok ? 'Ready to join.' : `${4 - code.length} more letter${4 - code.length > 1 ? 's' : ''}`}</AppText>
+      <AppText variant="caption" tone="muted" style={{ textAlign: 'center', marginTop: spacing.md }}>{code.length === 0 ? 'Letters only - it is not case-sensitive.' : ok ? 'Ready to join.' : `${4 - code.length} more letter${4 - code.length > 1 ? 's' : ''}`}</AppText>
       <PrimaryButton title="Join room" size="lg" disabled={!ok} loading={c.busy} onPress={go} style={{ marginTop: spacing.xl }} />
       <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center', marginTop: spacing.lg }}>
         {c.name ? <>Joining as <AppText variant="bodySm">{c.name}</AppText> · </> : null}

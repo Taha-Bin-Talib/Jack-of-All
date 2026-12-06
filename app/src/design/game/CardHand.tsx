@@ -3,7 +3,7 @@ import { Animated, Easing, ScrollView, View } from 'react-native';
 import { PlayingCard } from '../components/PlayingCard';
 import { useNet } from '../../net';
 
-/* CardHand — your private hand as one flat, centred, wrapped grid (max three rows), sized to fit the phone.
+/* CardHand - your private hand as one flat, centred, wrapped grid (max three rows), sized to fit the phone.
    `legal` limits what can be played (others dim and call onInvalid when tapped), `selected` lifts cards,
    `glow` rings cards in gold (e.g. matching pairs). Newly dealt hands animate in; selection springs up. */
 export function CardHand({ cards, legal, selected, glow, onTap, onInvalid, animateIn, court }: {

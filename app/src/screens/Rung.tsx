@@ -33,7 +33,7 @@ function Fx({ geo, g }: { geo: Geo; g: any }) {
 function TrumpPick({ onPick }: { onPick: (s: string) => void }) {
   const [sel, setSel] = React.useState<string | null>(null);
   return (
-    <GamePanel title="Name the Rung — tap a card to turn it over">
+    <GamePanel title="Name the Rung - tap a card to turn it over">
       <View style={st.flash}>
         {['S', 'H', 'D', 'C'].map(s => (
           <View key={s} style={[st.fc, sel === s && st.fcSel]}>
@@ -41,7 +41,7 @@ function TrumpPick({ onPick }: { onPick: (s: string) => void }) {
           </View>
         ))}
       </View>
-      <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>{sel ? `${NAME[sel]} ${SYM[sel]} — confirm to make it the Rung` : 'You have seen only your first five cards.'}</AppText>
+      <AppText variant="bodySm" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>{sel ? `${NAME[sel]} ${SYM[sel]} - confirm to make it the Rung` : 'You have seen only your first five cards.'}</AppText>
       <GameActionButton title={sel ? `Make ${NAME[sel]} the Rung` : 'Pick a suit'} disabled={!sel} style={{ marginTop: spacing.sm }} onPress={() => sel && onPick(sel)} />
     </GamePanel>
   );
@@ -61,10 +61,10 @@ export default function Rung({ room }: { room: RoomState }) {
   const teamName = (t: number) => (spec ? `Team ${t + 1}` : t === mt ? 'Us' : 'Them');
   const partner = (id: string) => g.teams.find((t: string[]) => t.includes(id));
   const lead = g.trick && g.trick.leadSuit && g.stage === 'turn' ? g.trick.leadSuit : null;
-  const hint = g.stage === 'trump' ? (y.choose ? 'You name the Rung — look at your five cards' : `${nameOf(P, g.callerId)} is choosing the Rung…`)
+  const hint = g.stage === 'trump' ? (y.choose ? 'You name the Rung - look at your five cards' : `${nameOf(P, g.callerId)} is choosing the Rung…`)
     : g.stage === 'turn' ? (myTurn ? (lead ? `Your turn · follow ${SYM[lead]}` : 'Your turn · lead any card') : g.turn ? `${nameOf(P, g.turn)}'s turn` : '')
     : g.stage === 'settle' && g.trick?.winner ? `${nameOf(P, g.trick.winner)} wins the trick` : '';
-  const invalid = () => show(!myTurn ? 'Wait for your turn.' : lead ? `Follow suit — play a ${NAME[lead]} card.` : 'You can’t play that card.');
+  const invalid = () => show(!myTurn ? 'Wait for your turn.' : lead ? `Follow suit - play a ${NAME[lead]} card.` : 'You can’t play that card.');
   return (
     <View style={{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }}>
       <View style={st.hud}>
@@ -98,8 +98,7 @@ export default function Rung({ room }: { room: RoomState }) {
                     <PlayerStatus geo={geo} i={i} name={p.name} count={sd?.count} me={p.id === me} off={!p.connected} active={g.turn === p.id}
                       badge={mate ? 'partner' : g.dealerId === p.id ? 'dealer' : undefined}
                       timerMs={g.timer && g.timer.pid === p.id ? g.timer.ms : null} />
-                    {play && <Fly key={g.dealNo + play.card} from={geo.seat(i)} to={geo.slot(i)} w={geo.cw} id={play.card} back={false} duration={340}
-                      rot={Math.round(-Math.cos(geo.deg(i) * Math.PI / 180) * 20 + (i % 2 ? 6 : -6))} />}
+                    {play && <Fly key={g.dealNo + play.card} from={geo.seat(i)} to={geo.slot(i)} w={geo.cw} id={play.card} back={false} duration={340} />}
                   </React.Fragment>
                 );
               })}
@@ -119,7 +118,7 @@ export default function Rung({ room }: { room: RoomState }) {
       )}
       {y.choose && <TrumpPick onPick={s => act('trump', { suit: s })} />}
 
-      {spec ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
+      {spec ? <VisibilityTag kind="public" text="You’re spectating - no cards are shown" /> : (
         <View style={{ gap: spacing.sm }}>
           <VisibilityTag kind="private" text="Your hand · only you" />
           <CardHand cards={y.hand} legal={myTurn ? y.legal : undefined} animateIn={fresh} onTap={c => (myTurn ? act('play', { card: c }) : invalid())} onInvalid={invalid} />

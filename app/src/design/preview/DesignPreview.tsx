@@ -4,7 +4,7 @@ import { AppHeader, AppText, GameTile, IconButton, Icons, PlayerAvatar, PlayingC
 
 const SWATCHES: [string, string][] = [['Background', colors.bg], ['Background alt', colors.bgAlt], ['Surface', colors.surface], ['Text', colors.text], ['Text muted', colors.textMuted], ['Antique gold', colors.gold], ['Oxblood', colors.oxblood]];
 
-/* Living style guide — every foundation of the design system in one scroll. */
+/* Living style guide - every foundation of the design system in one scroll. */
 export default function DesignPreview({ onBack }: { onBack: () => void }) {
   const [game, setGame] = React.useState('thulla'), [pick, setPick] = React.useState<string | null>('12H');
   return (
@@ -29,7 +29,7 @@ export default function DesignPreview({ onBack }: { onBack: () => void }) {
       <AppText variant="display">Display 36</AppText>
       <AppText variant="h1" style={st.gap}>Heading one 28</AppText>
       <AppText variant="h2" style={st.gap}>Heading two 22</AppText>
-      <AppText variant="title" style={st.gap}>Title — DM Sans 18</AppText>
+      <AppText variant="title" style={st.gap}>Title - DM Sans 18</AppText>
       <AppText variant="body" style={st.gap}>Body text is DM Sans 16 on a 24 line, set for easy reading at the table.</AppText>
       <AppText variant="bodySm" tone="muted" style={st.gap}>Small body 14 · secondary text</AppText>
       <AppText variant="label" tone="gold" style={st.gap}>Label · small caps</AppText>
