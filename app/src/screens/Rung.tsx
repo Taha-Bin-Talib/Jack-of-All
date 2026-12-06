@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { act } from '../net';
-import { AppText, CardHand, DealFx, EventToast, FlipCard, Fly, GameActionButton, GamePanel, GameTable, Geo, NoticeBar, PileStack, PlayerStatus, PlayingCard, TurnIndicator, TurnTimer, VisibilityTag, colors, radii, spacing, useFlights, useGameNotice } from '../design';
+import { AppText, CardHand, DealFx, FlipCard, Fly, GameActionButton, GamePanel, GameTable, Geo, NoticeBar, PileStack, PlayerStatus, PlayingCard, TurnIndicator, VisibilityTag, borders, colors, radii, spacing, useFlights, useGameNotice } from '../design';
 import { fontFamily } from '../design/typography';
 import { playSfx, useGameSfx } from '../sfx';
 import { Suit, nameOf } from '../ui';
@@ -62,32 +62,33 @@ export default function Rung({ room }: { room: RoomState }) {
   const partner = (id: string) => g.teams.find((t: string[]) => t.includes(id));
   const lead = g.trick && g.trick.leadSuit && g.stage === 'turn' ? g.trick.leadSuit : null;
   const hint = g.stage === 'trump' ? (y.choose ? 'You name the Rung — look at your five cards' : `${nameOf(P, g.callerId)} is choosing the Rung…`)
-    : g.stage === 'turn' ? (myTurn ? (lead ? `Your turn — follow ${SYM[lead]} · tap a card to play it` : 'Your turn — lead any card, tap to play it') : g.turn ? `${nameOf(P, g.turn)}'s turn` : '')
+    : g.stage === 'turn' ? (myTurn ? (lead ? `Your turn · follow ${SYM[lead]}` : 'Your turn · lead any card') : g.turn ? `${nameOf(P, g.turn)}'s turn` : '')
     : g.stage === 'settle' && g.trick?.winner ? `${nameOf(P, g.trick.winner)} wins the trick` : '';
   const invalid = () => show(!myTurn ? 'Wait for your turn.' : lead ? `Follow suit — play a ${NAME[lead]} card.` : 'You can’t play that card.');
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }}>
       <View style={st.hud}>
         {[0, 1].map(t => (
-          <View key={t} style={[st.team, !spec && t === mt && { borderColor: colors.gold }]}>
-            <AppText variant="label" tone="muted">{teamName(t)}</AppText>
-            <AppText style={st.big}>{g.score[t]}<AppText variant="caption" tone="muted"> pts</AppText></AppText>
-            <AppText variant="caption" tone="muted">{g.doubleSir ? `${g.tricks[t]} collected` : `${g.tricks[t]} tricks`}</AppText>
-          </View>
+          <React.Fragment key={t}>
+            {t === 1 && (
+              <View style={st.rung} accessibilityLabel={g.trump ? `Rung is ${NAME[g.trump]}` : 'Rung not chosen yet'}>
+                {g.trump ? <Suit s={g.trump} size={28} color={red(g.trump) ? colors.table.bad : colors.text} /> : <AppText variant="title" tone="muted">–</AppText>}
+                <AppText variant="caption" tone="muted">Rung</AppText>
+              </View>
+            )}
+            <View style={[st.team, !spec && t === mt && { borderColor: colors.gold }]}>
+              <AppText variant="label" tone="muted">{teamName(t)}</AppText>
+              <AppText style={st.big}>{g.score[t]}<AppText variant="caption" tone="muted"> pts</AppText></AppText>
+              <AppText variant="caption" tone="muted">{g.doubleSir ? `${g.tricks[t]} collected` : `${g.tricks[t]} ${g.tricks[t] === 1 ? 'trick' : 'tricks'}`}</AppText>
+            </View>
+          </React.Fragment>
         ))}
       </View>
-      <View style={{ flex: 1, marginBottom: 30 }}>
-        <EventToast ev={g.event} />
+      <View style={{ flex: 1 }}>
         <GameTable players={P} meId={me} tone="thulla">
           {geo => (
             <>
               {g.doubleSir && g.pile > 0 && <PileStack geo={geo} count={g.pile} />}
-              {g.trump && (
-                <View style={[st.badge, { left: geo.cx - geo.u * 6, top: geo.cy - geo.u * 6, width: geo.u * 12, height: geo.u * 12 }]} pointerEvents="none">
-                  <Suit s={g.trump} size={geo.u * 6} color={red(g.trump) ? colors.table.bad : colors.text} />
-                  <AppText variant="caption" tone="muted" style={{ fontSize: Math.max(8, geo.u * 2.2) }}>Rung</AppText>
-                </View>
-              )}
               <TurnIndicator geo={geo} i={geo.idx(g.turn || '')} />
               {P.map((p, i) => {
                 const sd = g.seats.find((x: any) => x.id === p.id), play = plays.find((q: any) => q.pid === p.id);
@@ -117,23 +118,23 @@ export default function Rung({ room }: { room: RoomState }) {
         </GamePanel>
       )}
       {y.choose && <TrumpPick onPick={s => act('trump', { suit: s })} />}
-      {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg, marginBottom: 2 }}><TurnTimer ms={g.timer.ms} /></View>}
 
       {spec ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
-        <>
+        <View style={{ gap: spacing.sm }}>
           <VisibilityTag kind="private" text="Your hand · only you" />
           <CardHand cards={y.hand} legal={myTurn ? y.legal : undefined} animateIn={fresh} onTap={c => (myTurn ? act('play', { card: c }) : invalid())} onInvalid={invalid} />
-        </>
+        </View>
       )}
     </View>
   );
 }
 
 const st = StyleSheet.create({
-  hud: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.xs },
-  team: { flex: 1, alignItems: 'center', paddingVertical: 4, borderRadius: radii.md, borderWidth: 1, borderColor: colors.line, backgroundColor: 'rgba(14,30,25,.6)' },
+  hud: { flexDirection: 'row', gap: spacing.sm, alignItems: 'stretch', paddingTop: spacing.sm },
+  rung: { width: 72, alignItems: 'center', justifyContent: 'center', gap: spacing.xs, borderRadius: radii.md, backgroundColor: colors.bgAlt, borderWidth: borders.hair, borderColor: colors.line },
+  team: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: radii.md, borderWidth: 1, borderColor: colors.line, backgroundColor: 'rgba(14,30,25,.6)' },
   big: { fontFamily: fontFamily.bold, fontSize: 22, color: colors.gold },
-  hint: { textAlign: 'center', paddingHorizontal: spacing.lg, minHeight: 24, fontFamily: fontFamily.semibold },
+  hint: { textAlign: 'center', minHeight: 24, fontFamily: fontFamily.semibold },
   badge: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderWidth: 1, borderColor: colors.goldDim, backgroundColor: 'rgba(14,30,25,.7)' },
   flash: { flexDirection: 'row', justifyContent: 'center', gap: spacing.md },
   fc: { padding: 3, borderRadius: radii.md, borderWidth: 2, borderColor: 'transparent' },
