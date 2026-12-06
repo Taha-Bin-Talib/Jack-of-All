@@ -61,9 +61,9 @@ export default function Jack({ room }: { room: RoomState }) {
     : myTurn ? `Your turn — draw a card from ${nameOf(P, pk.fromId)}` : pk ? `${nameOf(P, pk.pid)} is drawing from ${nameOf(P, pk.fromId)}` : '';
   const rows = P.map(p => { const sd = g.seats.find((x: any) => x.id === p.id); return { id: p.id, name: p.name, count: sd?.count, me: p.id === me, away: !p.connected, active: g.turn === p.id, tag: sorting ? (sd?.ready ? 'done' : 'sorting') : undefined }; });
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }}>
       <ScoreBoard rows={rows} label={sorting ? 'Sorting pairs' : 'Cards left (public)'} />
-      <View style={{ flex: 1, marginBottom: 30 }}>
+      <View style={{ flex: 1 }}>
       <EventToast ev={g.event} />
       <GameTable players={P} meId={me} tone="jack">
         {geo => (
@@ -111,21 +111,21 @@ export default function Jack({ room }: { room: RoomState }) {
           </View>
         </GamePanel>
       )}
-      {sorting && !g.you.done && <GameActionButton title="Done" disabled={g.you.pairs} style={{ marginHorizontal: spacing.md, marginBottom: spacing.xs }} onPress={() => act('done')} />}
+      {sorting && !g.you.done && <GameActionButton title="Done" disabled={g.you.pairs} onPress={() => act('done')} />}
 
       {thrown.length > 0 && (
         <View style={st.thrown}>
-          <AppText variant="label" tone="muted" style={{ textAlign: 'center', marginBottom: 2 }}>Thrown away · public</AppText>
+          <AppText variant="label" tone="muted" style={{ textAlign: 'center', marginBottom: spacing.xs }}>Thrown away · public</AppText>
           <ScrollView style={{ maxHeight: 56 }} nestedScrollEnabled contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: 2, justifyContent: 'center' }}>
             {thrown.map((c, i) => <PlayingCard key={c + i} id={c} width={20} />)}
           </ScrollView>
         </View>
       )}
       {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
-        <>
+        <View style={{ gap: spacing.sm }}>
         <VisibilityTag kind="private" text="Your hand · only you" />
         <CardHand cards={hand} selected={pick ? [pick] : []} glow={glow} court animateIn={fresh} onTap={onTap} />
-        </>
+        </View>
       )}
     </View>
   );
@@ -134,5 +134,5 @@ export default function Jack({ room }: { room: RoomState }) {
 const st = StyleSheet.create({
   hint: { textAlign: 'center', paddingHorizontal: spacing.lg, minHeight: 24, fontFamily: fontFamily.semibold },
   backs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 5 },
-  thrown: { marginHorizontal: spacing.md, marginBottom: 2, padding: 6, borderRadius: radii.md, backgroundColor: 'rgba(14,30,25,.6)' },
+  thrown: { padding: spacing.sm, borderRadius: radii.md, backgroundColor: 'rgba(14,30,25,.6)' },
 });
