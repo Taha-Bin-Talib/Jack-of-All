@@ -284,7 +284,7 @@ export function PileStack({ geo, count, label }: { geo: Geo; count: number; labe
 const st = StyleSheet.create({
   pill: { backgroundColor: 'rgba(14,30,25,.78)', borderWidth: borders.hair, borderColor: colors.line, alignItems: 'center' },
   pillOn: { borderColor: colors.gold },
-  glow: { shadowColor: colors.gold, shadowOpacity: 0.85, shadowRadius: 9, shadowOffset: { width: 0, height: 0 }, elevation: 8 },
+  glow: {},                                   // the avatar's own gold ring already marks whose turn it is — no halo
   badge: { position: 'absolute', right: -9, top: -9, backgroundColor: colors.gold, borderRadius: 11, minWidth: 22, height: 22, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   badgeT: { color: colors.onGold, fontFamily: fontFamily.bold, fontSize: 12 },
 });

@@ -17,7 +17,7 @@ export default function HomeMain({ c }: { c: Ctx }) {
       <View style={st.head}>
         <View style={{ flex: 1 }}>
           <AppText style={st.mark}>Jack of All</AppText>
-          <AppText style={st.tag}>Three Games. Endless Fun.</AppText>
+          <AppText style={st.tag}>Card games for the whole table</AppText>
         </View>
         <IconButton label="Settings" onPress={() => c.nav.push({ k: 'settings' })}><Icons.Sliders /></IconButton>
         <PressNote label={c.name ? `Profile: ${c.name}` : 'Profile'} onPress={() => c.nav.push({ k: 'profile' })}>
@@ -28,9 +28,9 @@ export default function HomeMain({ c }: { c: Ctx }) {
 
       {/* about the games — tap one to see how it plays */}
       <View style={{ paddingTop: spacing.lg }}>
-        <AppText variant="label" tone="gold">{c.name ? `Welcome back, ${c.name}` : 'Welcome to the club'}</AppText>
-        <AppText variant="display" style={{ marginTop: spacing.xs }}>Pull up a chair.</AppText>
-        {height >= 620 && <AppText variant="bodySm" tone="muted" style={{ marginTop: spacing.sm }}>Three classic card games, one table. Tap a game to see how it plays.</AppText>}
+        <AppText variant="label" tone="gold">{GAME_IDS.length} games</AppText>
+        <AppText variant="display" style={{ marginTop: spacing.xs }}>Pick a game</AppText>
+        {height >= 620 && <AppText variant="bodySm" tone="muted" style={{ marginTop: spacing.sm }}>Tap a game to see how it plays, or press Play to start a table.</AppText>}
       </View>
       <View style={{ flex: 1, marginTop: spacing.lg }} onLayout={e => setH(e.nativeEvent.layout.height)}>
         {h > 0 && (
