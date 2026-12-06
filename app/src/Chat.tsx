@@ -41,7 +41,7 @@ export default function Chat() {
               {REACTS.map(e => <Pressable key={e} style={({ pressed }) => [st.rbtn, pressed && { backgroundColor: colors.line }]} hitSlop={2} accessibilityRole="button" accessibilityLabel={`React ${e}`} onPress={() => send({ t: 'react', e })}><Text style={{ fontSize: 22 }}>{e}</Text></Pressable>)}
             </View>
             <ScrollView ref={scroller} style={st.log} contentContainerStyle={{ padding: 8 }}>
-              {log.length === 0 && <AppText variant="bodySm" tone="muted" style={st.empty}>No reactions yet — tap an emoji.</AppText>}
+              {log.length === 0 && <AppText variant="bodySm" tone="muted" style={st.empty}>No reactions yet - tap an emoji.</AppText>}
               {log.map(m => (
                 <Text key={m.key} style={st.msg}><Text style={[st.who, m.pid === me && { color: colors.text }]}>{m.pid === me ? 'You' : m.name}  </Text><Text style={{ fontSize: 20 }}>{m.e}</Text></Text>
               ))}

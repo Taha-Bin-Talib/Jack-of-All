@@ -11,7 +11,7 @@ const RANK_WORD: Record<number, string> = { 11: 'Jack', 12: 'Queen', 13: 'King',
 const SUIT_WORD: Record<string, string> = { S: 'Spades', H: 'Hearts', D: 'Diamonds', C: 'Clubs' };
 export const cardName = (id?: string) => { if (!id) return 'Face-down card'; const r = parseInt(id, 10); return `${RANK_WORD[r] || r} of ${SUIT_WORD[/[SHDC]/.exec(id)![0]]}`; };
 
-/* Playing card — ivory face, ink / oxblood suits, Playfair rank, SVG suits (never emoji).
+/* Playing card - ivory face, ink / oxblood suits, Playfair rank, SVG suits (never emoji).
    `id` uses the game's card ids: rank + suit letter, e.g. "14S" (ace of spades), "10H", and "12H:1" for a second deck.
    States: faceDown (hidden), selected (lifted + gold edge), glow (gold edge, e.g. a pair), disabled (dimmed, not pressable).
    `court` draws Jacks as court cards (used by Jack Thief).  `width` overrides `size`. */
@@ -46,7 +46,7 @@ function PlayingCardImpl({ id, size = 'md', width, faceDown, selected, glow, dis
       face = (
         <View style={[box, st.face, (selected || glow) && st.edge]}>
           <View style={{ position: 'absolute', left: w * 0.1, top: w * 0.07 }}>{idx}</View>
-          <View style={{ position: 'absolute', right: w * 0.1, bottom: w * 0.07, transform: [{ rotate: '180deg' }] }}>{idx}</View>
+          <View style={{ position: 'absolute', right: w * 0.1, bottom: w * 0.07 }}>{idx}</View>
           <Suit s={s} size={w * 0.46} color={ink} />
         </View>
       );

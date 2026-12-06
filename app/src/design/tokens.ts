@@ -1,16 +1,16 @@
-/* JACK OF ALL — design tokens ("modern vintage card club").
+/* JACK OF ALL - design tokens ("modern vintage card club").
    Single source of truth: components import from here, never hard-code colours, sizes or timings. */
 import { Platform, ViewStyle } from 'react-native';
 
 export const colors = {
-  // surfaces — green dominates
+  // surfaces - green dominates
   bg: '#142D26',           // primary background
   bgAlt: '#203D32',        // secondary background (raised panels, tiles)
   surface: '#252825',      // dark surface (inputs, sheets, modals)
   // text
   text: '#F1E8D5',         // primary text (parchment)
   textMuted: '#C9BFA9',    // secondary text
-  // accents — gold is a restrained accent, oxblood is for emphasis / danger
+  // accents - gold is a restrained accent, oxblood is for emphasis / danger
   gold: '#BD9857',
   oxblood: '#762F36',
   // derived (do not add new hues; derive from the above)

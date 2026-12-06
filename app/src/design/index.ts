@@ -1,4 +1,4 @@
-/* Jack of All design system — import everything from 'src/design'. */
+/* Jack of All design system - import everything from 'src/design'. */
 export * from './tokens';
 export * from './typography';
 export { theme } from './theme';

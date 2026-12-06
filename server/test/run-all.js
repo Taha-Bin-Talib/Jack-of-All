@@ -1,5 +1,5 @@
 'use strict';
-// node test/run-all.js [rules|sim]   — fast timings so whole games finish in milliseconds
+// node test/run-all.js [rules|sim]   - fast timings so whole games finish in milliseconds
 Object.assign(process.env, { SETTLE_MS: '5', CONSENT_MS: '40', TURN_MS: '800', BOT_MS: '5', CHALLENGE_MS: '30', REVEAL_MS: '5' });
 const assert = require('assert');
 const crypto = require('crypto');
@@ -139,7 +139,7 @@ async function rules() {
     assert.strictEqual(r.g.claim.count, 3);
     // (count is 1 + 2 added)
     for (let i = 0; i < 2; i++) { const x = r.players.find(y => y.id === r.g.turn); assert.notStrictEqual(x, q); bl.action(r, x, { a: 'pass' }); }
-    // everyone else passed: q (the adder) gets another go — n+1 passes in all — and cannot call their own play
+    // everyone else passed: q (the adder) gets another go - n+1 passes in all - and cannot call their own play
     assert.strictEqual(r.g.stage, 'respond'); assert.strictEqual(r.g.turn, q.id); assert.ok(r.g.own);
     assert.strictEqual(bl.view(r, q).you.canCall, false); assert.strictEqual(bl.view(r, q).you.own, true);
     assert.ok(bl.action(r, q, { a: 'call' }), 'cannot call own play');

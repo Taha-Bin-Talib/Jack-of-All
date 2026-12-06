@@ -39,7 +39,7 @@ export function GameHeader({ title, subtitle, accent = colors.gold, onMenu, watc
   );
 }
 
-/* ── ScoreBoard: public standings — who still holds cards, who is safe. Only public information. ── */
+/* ── ScoreBoard: public standings - who still holds cards, who is safe. Only public information. ── */
 export type ScoreRow = { id: string; name: string; count?: number; out?: boolean; active?: boolean; me?: boolean; tag?: string; away?: boolean };
 export function ScoreBoard({ rows, label = 'Cards left' }: { rows: ScoreRow[]; label?: string }) {
   const { height } = useWindowDimensions();
@@ -133,7 +133,7 @@ export function FlipCard({ id, width, delay = 0, court }: { id: string; width: n
   );
 }
 
-/* ── GameResultModal: the end of a game — result, standings and next steps ── */
+/* ── GameResultModal: the end of a game - result, standings and next steps ── */
 export function GameResultModal({ visible, title, lines, rows, accent = colors.gold, actions, extra }: { visible: boolean; title: string; lines?: string[]; rows?: ScoreRow[]; accent?: string; actions: React.ReactNode; extra?: React.ReactNode }) {
   const t = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => { if (visible) { t.setValue(0); Animated.timing(t, { toValue: 1, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(); } }, [visible]);
@@ -162,7 +162,7 @@ export function GameResultModal({ visible, title, lines, rows, accent = colors.g
   );
 }
 
-/* ── GameSettingsMenu: in-game sheet — rules for this game, the room code, leave ── */
+/* ── GameSettingsMenu: in-game sheet - rules for this game, the room code, leave ── */
 export function GameSettingsMenu({ visible, onClose, gameName, rules, code, local, onLeave }: { visible: boolean; onClose: () => void; gameName: string; rules: string[]; code?: string; local?: boolean; onLeave: () => void }) {
   const [showRules, setShowRules] = React.useState(false), [copied, setCopied] = React.useState(false);
   React.useEffect(() => { if (!visible) { setShowRules(false); setCopied(false); } }, [visible]);

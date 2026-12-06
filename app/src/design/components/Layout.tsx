@@ -7,7 +7,7 @@ import { ChevronLeft } from './icons';
 import { IconButton } from './Buttons';
 
 /* Page shell: green background, safe-area padding, side gutters, centred column on tablets.
-   `safe` — apply device insets. (The current App root already pads for insets, so pass safe={false}
+   `safe` - apply device insets. (The current App root already pads for insets, so pass safe={false}
    for screens rendered inside it until the root is migrated.) */
 export function ScreenContainer({ children, scroll, safe = true, style, contentStyle }: { children: React.ReactNode; scroll?: boolean; safe?: boolean; style?: StyleProp<ViewStyle>; contentStyle?: StyleProp<ViewStyle> }) {
   const ins = useSafeAreaInsets();

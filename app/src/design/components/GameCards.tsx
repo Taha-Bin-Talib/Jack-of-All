@@ -31,7 +31,7 @@ export function GameCard({ game, width, onPress }: { game: GameMeta; width: numb
 /* A wide card that stretches to the width of the screen. Several can share a screen: each row takes an equal slice of the height. */
 export function GameRow({ game, onPress, height }: { game: GameMeta; onPress: () => void; height?: number }) {
   const [box, setBox] = React.useState({ w: 0, h: 0 });
-  const narrow = box.w > 0 && box.w < 330, artW = Math.round(box.w * (narrow ? 0.3 : 0.4)), lines = box.h > 215 ? 4 : box.h > 185 ? 3 : box.h >= 150 ? 2 : 0, tight = lines === 0;
+  const narrow = box.w > 0 && box.w < 330, artW = height && height < 150 ? Math.round(box.h * 1.3) : Math.round(box.w * (narrow ? 0.3 : 0.4)), lines = box.h > 215 ? 4 : box.h > 185 ? 3 : box.h >= 150 ? 2 : 0, tight = lines === 0;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${game.name}. ${game.tagline}`} onPress={onPress}
       onLayout={e => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}

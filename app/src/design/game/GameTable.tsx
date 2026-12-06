@@ -7,7 +7,7 @@ import { fontFamily } from '../typography';
 import { PlayingCard } from '../components/PlayingCard';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 
-/* GameTable — an oval table: dark rim, deep-green felt, seats sitting on the rim, one flat hand of cards below.
+/* GameTable - an oval table: dark rim, deep-green felt, seats sitting on the rim, one flat hand of cards below.
    Geometry is in "units" (the ring is 100 × 76 units) so it scales to any phone; seats are placed around the oval
    with the viewer always at the bottom. Each game picks its own rim (`tone`) but they share one table. */
 const UW = 100, UH = 76;
@@ -65,8 +65,8 @@ function useCountdown(ms: number | null | undefined) {
   return left;
 }
 
-/* PlayerStatus — one seat: a small fan of hidden cards behind the avatar, name, cards left, and a countdown on their turn.
-   Only counts are shown — never the cards themselves. */
+/* PlayerStatus - one seat: a small fan of hidden cards behind the avatar, name, cards left, and a countdown on their turn.
+   Only counts are shown - never the cards themselves. */
 export function PlayerStatus({ geo, i, name, count, active, off, out, me, badge, timerMs, total = 60000 }: {
   geo: Geo; i: number; name: string; count?: number; active?: boolean; off?: boolean; out?: boolean; me?: boolean;
   badge?: string; timerMs?: number | null; total?: number;
@@ -102,7 +102,7 @@ export function PlayerStatus({ geo, i, name, count, active, off, out, me, badge,
   );
 }
 
-/* TurnIndicator — a gold pointer on the rim aimed at whoever must act; it gently pulses */
+/* TurnIndicator - a gold pointer on the rim aimed at whoever must act; it gently pulses */
 export function TurnIndicator({ geo, i }: { geo: Geo; i: number }) {
   const pulse = React.useRef(new Animated.Value(0)).current;
   const reduce = useReduceMotion();
@@ -216,7 +216,7 @@ export function useFlights() {
 }
 
 /* the deal: cards fly from the middle to every seat, three rounds */
-/* The deal: a small deck appears at the centre, then cards are dealt round the table one by one —
+/* The deal: a small deck appears at the centre, then cards are dealt round the table one by one -
    each arcs out with a spin, landing at a seat that gives a little pulse. Your own hand fans in after it. */
 export const DEAL_STEP = 55, DEAL_START = 260;
 export function DealFx({ geo, run }: { geo: Geo; run: boolean }) {
@@ -284,7 +284,7 @@ export function PileStack({ geo, count, label }: { geo: Geo; count: number; labe
 const st = StyleSheet.create({
   pill: { backgroundColor: 'rgba(14,30,25,.78)', borderWidth: borders.hair, borderColor: colors.line, alignItems: 'center' },
   pillOn: { borderColor: colors.gold },
-  glow: {},                                   // the avatar's own gold ring already marks whose turn it is — no halo
+  glow: {},                                   // the avatar's own gold ring already marks whose turn it is - no halo
   badge: { position: 'absolute', right: -9, top: -9, backgroundColor: colors.gold, borderRadius: 11, minWidth: 22, height: 22, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   badgeT: { color: colors.onGold, fontFamily: fontFamily.bold, fontSize: 12 },
 });

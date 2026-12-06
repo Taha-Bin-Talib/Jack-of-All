@@ -1,5 +1,5 @@
 'use strict';
-// BHABHI THULLA — rules as agreed in the project chat:
+// BHABHI THULLA - rules as agreed in the project chat:
 //  * 3–8 players, 52 cards dealt out, aces high, clockwise. Holder of A♠ opens.
 //  * Follow suit; no suit = Thulla: highest card of the led suit picks up the whole trick and leads.
 //  * First round can never be a Thulla; no spade -> any card lower than 10 (or pass if none).
@@ -158,7 +158,7 @@ function resolveNormal(room) {
   const plays = t.plays.slice();
   g.stage = 'settle'; g.turn = null; g.consent = null;
   g.settle = { kind: 'discard', toId: null, bestPid: winner.id, text: `${winner.name} wins the trick` };
-  if (t.first) setEvent(room, 'info', 'First round safe — cards discarded');
+  if (t.first) setEvent(room, 'info', 'First round safe - cards discarded');
   later(room, cfg.SETTLE_MS, () => {
     g.discarded += plays.length;
     g.lastTrick = { id: ++g.fxSeq, kind: 'discard', toId: null, plays };
@@ -168,7 +168,7 @@ function resolveNormal(room) {
 }
 
 /* FINAL DUEL (exactly two players still in the game): if a player's LAST card wins the trick they are not
-   safe — they blindly pick one card from the other player's hand and lead it. If it loses they are out. */
+   safe - they blindly pick one card from the other player's hand and lead it. If it loses they are out. */
 function afterDiscard(room, winner) {
   const live = nonOut(room);
   if (live.length === 2) {
@@ -190,7 +190,7 @@ function checkForfeit(room, lead, other, pick) {
   const r = solve([lead.hand, other.hand], 0, pick);
   if (r.doomed === null) return false;
   const g = room.g, loser = r.doomed === 0 ? lead : other;
-  const text = `${loser.name} can’t win any more — throws in their cards!`;
+  const text = `${loser.name} can’t win any more - throws in their cards!`;
   g.stage = 'settle'; g.turn = null; g.consent = null; g.pick = null;
   g.settle = { kind: 'forfeit', toId: null, bestPid: null, loserId: loser.id, text };
   g.forfeit = { pid: loser.id, cards: sortHand(loser.hand.slice()) };
@@ -210,7 +210,7 @@ function startPick(room, picker, other) {
   g.stage = 'pick'; g.turn = picker.id; g.consent = null;
   g.pick = { pid: picker.id, fromId: other.id, perm: shuffle(other.hand.map((_, i) => i)) };
   g.turnUntil = Date.now() + cfg.TURN_MS;
-  setEvent(room, 'duel', `⚔ ${picker.name}'s last card won — picks a card from ${other.name}`);
+  setEvent(room, 'duel', `⚔ ${picker.name}'s last card won - picks a card from ${other.name}`);
   scheduleBot(room);
 }
 
@@ -244,7 +244,7 @@ function finishTrick(room, leader) {
   if (nonOut(room).length === 2 && checkForfeit(room, leader, room.players.find(p => !p.out && p !== leader), false)) return;
   if (!g.duelSeen && nonOut(room).length === 2) {
     g.duelSeen = true;
-    setEvent(room, 'duel', '⚔ Final duel — two players left!');
+    setEvent(room, 'duel', '⚔ Final duel - two players left!');
   }
   newTrick(room, leader, false);
 }
@@ -256,7 +256,7 @@ function endGame(room, loser) {
   g.loserId = loser ? loser.id : null;
   clearTimeout(room.timer); room.timer = null;
   if (loser) setEvent(room, 'over', `${loser.name} is the Bhabhi!`);
-  else setEvent(room, 'over', 'Nobody is the Bhabhi — draw!');
+  else setEvent(room, 'over', 'Nobody is the Bhabhi - draw!');
 }
 
 /* ---- hand requests: BEFORE you deal your card, and the asked player must agree ---- */
@@ -278,7 +278,7 @@ function doRequest(room, p) {
   if (!target) return 'You cannot request a hand right now.';
   p.requestedThisTurn = true;
   if (!target.connected) {
-    setEvent(room, 'request', `${target.name} is away — request declined`);
+    setEvent(room, 'request', `${target.name} is away - request declined`);
     return null;                                          // still your turn, just play
   }
   g.stage = 'consent'; g.turn = null;
@@ -338,14 +338,14 @@ function scheduleBot(room) {
     const due = Date.now() >= g.turnUntil - 5;
     if (p.connected && !due) return scheduleBot(room);
     if (stage === 'pick') {
-      if (p.connected) setEvent(room, 'info', `${p.name} ran out of time — a card was picked for them`);
+      if (p.connected) setEvent(room, 'info', `${p.name} ran out of time - a card was picked for them`);
       return void doPick(room, p, crypto.randomInt(g.pick.perm.length));
     }
     const legal = legalCards(room, p);
     if (!legal.length) return;
     if (p.connected) {
       const card = legal.reduce((a, b) => (rank(b) > rank(a) ? b : a));
-      setEvent(room, 'info', `${p.name} ran out of time — highest card played`);
+      setEvent(room, 'info', `${p.name} ran out of time - highest card played`);
       playCard(room, p, card);
     } else {
       playCard(room, p, bots.thullaChoose(room, p, legal));

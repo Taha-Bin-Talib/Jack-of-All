@@ -7,7 +7,7 @@ export const rankOf = (id: string) => parseInt(id, 10);
 export const suitOf = (id: string) => /[SHDC]/.exec(id)![0];
 export const rankLabel = (r: number) => RN[r] || String(r);
 
-/* Suits are drawn as vector shapes (not text glyphs) so every phone renders them the same — some Android
+/* Suits are drawn as vector shapes (not text glyphs) so every phone renders them the same - some Android
    fonts turn ♥ ♠ into emoji, which made the cards look cluttered. */
 export function Suit({ s, size, color }: { s: string; size: number; color: string }) {
   return (

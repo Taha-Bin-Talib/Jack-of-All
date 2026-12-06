@@ -4,7 +4,7 @@ import type { Player } from '../../types';
 export type LobbyEvent = { seq: number; text: string; tone: 'info' | 'good' | 'warn' };
 
 /* Turns real room-state changes into human messages: joined, left, disconnected, reconnected,
-   ready, host changed. Nothing is invented — it only diffs the players the server sends. */
+   ready, host changed. Nothing is invented - it only diffs the players the server sends. */
 export function useLobbyEvents(players: Player[], hostId: string, meId: string): LobbyEvent | null {
   const prev = React.useRef<{ map: Map<string, Player>; host: string } | null>(null);
   const seq = React.useRef(0);

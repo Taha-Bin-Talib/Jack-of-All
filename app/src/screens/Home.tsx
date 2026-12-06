@@ -18,7 +18,7 @@ import type { Ctx, Route } from './home/types';
 const LAST = 'joa.lastGame';
 
 /* Home shell: a small route stack (Home → Games → Game info, Profile, Settings …) with Android back support.
-   Networking and game logic are untouched — create/join/offline all go through ../net. */
+   Networking and game logic are untouched - create/join/offline all go through ../net. */
 export default function Home() {
   const net = useNet();
   const [stack, setStack] = React.useState<Route[]>([{ k: 'home' }]);

@@ -17,7 +17,7 @@ export function WaitNote({ busy, what = 'host' }: { busy: boolean; what?: 'host'
       {busy && (
         <View style={st.wait}>
           <ActivityIndicator color={colors.gold} />
-          <AppText variant="bodySm" style={{ flex: 1 }}>{net.conn === 'online' ? 'Almost there…' : `Please wait — it can take up to 30–60 seconds to ${what} while the server wakes up. Keep the app open.`}</AppText>
+          <AppText variant="bodySm" style={{ flex: 1 }}>{net.conn === 'online' ? 'Almost there…' : `Please wait - it can take up to 30–60 seconds to ${what} while the server wakes up. Keep the app open.`}</AppText>
         </View>
       )}
       {!busy && net.warming && net.conn !== 'online' && <AppText variant="bodySm" tone="muted" style={{ marginTop: spacing.md }}>Waking up the server… this can take up to 30–60 seconds the first time.</AppText>}

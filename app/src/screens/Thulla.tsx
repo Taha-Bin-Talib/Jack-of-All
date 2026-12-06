@@ -57,9 +57,9 @@ export default function Thulla({ room }: { room: RoomState }) {
   const lead = g.leadSuit && g.stage === 'turn' ? g.leadSuit : null;
   const hint = g.stage === 'consent' ? (g.consent.targetId === me ? 'Answer the request below' : `${nameOf(P, g.consent.pid)} is asking ${nameOf(P, g.consent.targetId)} for their hand…`)
     : g.stage === 'pick' ? (g.you.mustPick ? 'Pick one of their cards' : `${nameOf(P, g.pick.pid)} is picking a card`)
-    : g.stage === 'settle' ? (g.settle?.text ?? '') : myTurn ? (g.firstTrick ? 'Your turn — first round: follow ♠ or throw a card below 10' : g.leadSuit ? `Your turn — follow ${SUIT[g.leadSuit]}` : 'Your turn — lead any card')
+    : g.stage === 'settle' ? (g.settle?.text ?? '') : myTurn ? (g.firstTrick ? 'Your turn - first round: follow ♠ or throw a card below 10' : g.leadSuit ? `Your turn - follow ${SUIT[g.leadSuit]}` : 'Your turn - lead any card')
     : g.turn ? `${nameOf(P, g.turn)}'s turn` : '';
-  const invalid = () => show(!myTurn ? 'Wait for your turn.' : g.firstTrick ? 'First round: follow ♠, or throw a card below 10.' : g.leadSuit ? `You must follow ${SUIT[g.leadSuit]} — you still hold one.` : 'That card can’t be played right now.');
+  const invalid = () => show(!myTurn ? 'Wait for your turn.' : g.firstTrick ? 'First round: follow ♠, or throw a card below 10.' : g.leadSuit ? `You must follow ${SUIT[g.leadSuit]} - you still hold one.` : 'That card can’t be played right now.');
   const rows = P.map(p => { const sd = seat(p.id); return { id: p.id, name: p.name, count: sd?.count, out: sd?.out, me: p.id === me, away: !p.connected, active: g.turn === p.id || g.pick?.pid === p.id || g.consent?.targetId === p.id }; });
   return (
     <Animated.View style={[{ flex: 1, gap: spacing.md, paddingBottom: spacing.md }, shaker.style]}>
@@ -123,11 +123,11 @@ export default function Thulla({ room }: { room: RoomState }) {
       {g.you.canRequest && <GameActionButton title={`Ask ${g.you.requestTarget} for their hand`} kind="quiet" onPress={() => act('request')} />}
       {g.timer && g.timer.pid === me && <View style={{ paddingHorizontal: spacing.lg }}><TurnTimer ms={g.timer.ms} /></View>}
 
-      {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating — no cards are shown" /> : (
+      {room.you.spectator ? <VisibilityTag kind="public" text="You’re spectating - no cards are shown" /> : (
         <View style={{ gap: spacing.sm }}>
         <VisibilityTag kind="private" text="Your hand · only you" />
         <CardHand cards={g.forfeit && g.forfeit.pid === me ? [] : g.you.hand} legal={myTurn ? g.you.legal : undefined} animateIn={fresh} onTap={c => (myTurn ? act('play', { card: c }) : invalid())} onInvalid={invalid} />
-        {g.you.hand.length === 0 && !g.forfeit && <AppText variant="title" tone="gold" style={st.hint}>You are out — safe!</AppText>}
+        {g.you.hand.length === 0 && !g.forfeit && <AppText variant="title" tone="gold" style={st.hint}>You are out - safe!</AppText>}
         </View>
       )}
     </Animated.View>
